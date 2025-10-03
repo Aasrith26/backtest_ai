@@ -1,0 +1,2 @@
+accuracy_percentage,directional_accuracy,mape,rmse,total_actual_return,total_expected_return,annualized_return,volatility,sharpe_ratio,sortino_ratio,max_drawdown,win_rate,outperformance_rate,positive_periods,total_periods,consistency_score,tracking_error,information_ratio
+60.64,100.0,45.52,6.0565,18.85,28.09,19.49,16.02,1.216,1.216,0.0,100.0,50.0,2,2,50.6,9.24,-0.847

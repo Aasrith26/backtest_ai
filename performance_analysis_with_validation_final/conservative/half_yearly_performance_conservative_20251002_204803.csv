@@ -1,0 +1,3 @@
+period,actual_return,expected_return,gap,bitcoin_alloc,equity_alloc,gold_alloc,reit_alloc,cumulative_actual,cumulative_expected
+H1 2023,-3.46,6.95,-10.41,5.9,48.4,25.2,20.5,-3.46,6.95
+H2 2023,12.81,9.96,2.85,7.5,48.2,25.0,19.3,8.9,17.6

@@ -1,0 +1,1051 @@
+2025-10-01 21:02:19,169 - __main__ - INFO - Starting FINAL comprehensive backtesting system
+2025-10-01 21:02:19,170 - performance_calculator_reliable - INFO - 🚀 FINAL BACKTEST: Conservative (2023-01-01 to 2023-12-31)
+2025-10-01 21:02:19,170 - performance_calculator_reliable - INFO - FINAL Portfolio Simulator initialized
+2025-10-01 21:02:19,172 - historical_sentiment_analyzer - INFO - ✅ Successfully imported nifty_technical: NiftyTechnicalAnalyzer
+2025-10-01 21:02:19,173 - historical_sentiment_analyzer - INFO - ✅ Successfully imported fii_dii_flows: FIIDIIFlowsAnalyzer
+2025-10-01 21:02:19,176 - historical_sentiment_analyzer - INFO - ✅ Successfully imported global_factors: GlobalFactorsAnalyzer
+2025-10-01 21:02:19,176 - historical_sentiment_analyzer - INFO - ✅ Successfully imported market_sentiment: MarketSentimentAnalyzer
+2025-10-01 21:02:19,177 - historical_sentiment_analyzer - WARNING - ❌ Failed to import rbi_policy from kpi_calculators.nifty_kpis.rbi_policy_analyzer
+2025-10-01 21:02:19,178 - historical_sentiment_analyzer - INFO - ✅ Successfully imported gold_momentum: GoldMomentumAnalyzer
+2025-10-01 21:02:19,179 - historical_sentiment_analyzer - WARNING - ❌ Failed to import real_interest_rate from kpi_calculators.gold_kpis.real_interest_rate_sentiment
+2025-10-01 21:02:19,179 - historical_sentiment_analyzer - WARNING - ❌ Failed to import cot_positioning from kpi_calculators.gold_kpis.cot_positioning_analyzer
+2025-10-01 21:02:19,180 - historical_sentiment_analyzer - INFO - ✅ Successfully imported currency_debasement: CurrencyDebasementAnalyzer
+2025-10-01 21:02:19,180 - historical_sentiment_analyzer - WARNING - ❌ Failed to import central_bank_sentiment from kpi_calculators.gold_kpis.central_bank_sentiment
+2025-10-01 21:02:19,181 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_micro_momentum: BitcoinMicroMomentumAnalyzer
+2025-10-01 21:02:19,182 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_funding_basis: BitcoinFundingBasisAnalyzer
+2025-10-01 21:02:19,182 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_orderflow: BitcoinOrderflowAnalyzer
+2025-10-01 21:02:19,184 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_technical: REITTechnicalMomentumAnalyzer
+2025-10-01 21:02:19,184 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_yield_spread: REITYieldSpreadAnalyzer
+2025-10-01 21:02:19,185 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_accumulation: REITAccumulationFlowAnalyzer
+2025-10-01 21:02:19,185 - historical_sentiment_analyzer - INFO - KPI Import Summary: 12/15 successful
+2025-10-01 21:02:19,185 - historical_sentiment_analyzer - INFO - Historical Sentiment Analyzer initialized with 12 KPIs
+2025-10-01 21:02:19,185 - performance_calculator_reliable - INFO - FINAL Benchmark Calculator initialized
+2025-10-01 21:02:19,185 - performance_calculator_reliable - INFO - FINAL Backtest Engine initialized with all fixes
+2025-10-01 21:02:19,185 - performance_calculator_reliable - INFO - 🚀 FINAL backtest: Conservative
+2025-10-01 21:02:19,185 - performance_calculator_reliable - INFO - 📅 Period: 2023-01-01 to 2023-12-31
+2025-10-01 21:02:19,187 - performance_calculator_reliable - INFO - 📈 Running full_period backtest: 13 months
+2025-10-01 21:02:19,187 - performance_calculator_reliable - INFO - 🔄 Processing 1/13: 2023-01-31
+2025-10-01 21:02:19,187 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:02:19,187 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:19,973 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:02:19,973 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:21,002 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.030 (confidence: 0.88)
+2025-10-01 21:02:21,002 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:21,816 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.051 (confidence: 0.71)
+2025-10-01 21:02:21,816 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.126 (confidence: 0.44)
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 3.19s
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO -   GOLD: 0.030 (confidence: 0.88)
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.051 (confidence: 0.71)
+2025-10-01 21:02:22,375 - historical_sentiment_analyzer - INFO -   REIT: 0.126 (confidence: 0.44)
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 47.86867198616246, 'Gold': 24.909042833827968, 'Bitcoin': 4.8352193925416636, 'REITs': 22.3870657874679}
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:02:22,375 - performance_calculator_reliable - INFO - Conservative constraints: BTC=4.8% (max 25%)
+2025-10-01 21:02:23,418 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0338, BTC=4.8%, Equity=47.9%
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO - 🔄 Processing 2/13: 2023-01-31
+2025-10-01 21:02:23,419 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:02:23,419 - historical_sentiment_analyzer - INFO - 📋 Using cached sentiment for 2023-01-31
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 47.86867198616246, 'Gold': 24.909042833827968, 'Bitcoin': 4.8352193925416636, 'REITs': 22.3870657874679}
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:02:23,419 - performance_calculator_reliable - INFO - Conservative constraints: BTC=4.8% (max 25%)
+2025-10-01 21:02:23,473 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0338, BTC=4.8%, Equity=47.9%
+2025-10-01 21:02:23,473 - performance_calculator_reliable - INFO - 🔄 Processing 3/13: 2023-02-28
+2025-10-01 21:02:23,473 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-02-28
+2025-10-01 21:02:23,473 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:23,687 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.000 (confidence: 0.37)
+2025-10-01 21:02:23,687 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:24,837 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.072 (confidence: 0.82)
+2025-10-01 21:02:24,837 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:25,679 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.086 (confidence: 0.71)
+2025-10-01 21:02:25,679 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.070 (confidence: 0.44)
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.79s
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.000 (confidence: 0.37)
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO -   GOLD: -0.072 (confidence: 0.82)
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.086 (confidence: 0.71)
+2025-10-01 21:02:26,263 - historical_sentiment_analyzer - INFO -   REIT: 0.070 (confidence: 0.44)
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO -     NIFTY50: 0.000
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO -     GOLD: -0.072
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO -     BITCOIN: -0.086
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO -     REIT: 0.070
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 50.019341482692006, 'Gold': 23.220310824067788, 'Bitcoin': 5.0019341482692, 'REITs': 21.75841354497102}
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.0, 'Gold': -0.0715467202980821, 'Bitcoin': -0.08625466078762943, 'REITs': 0.06999999999999998}
+2025-10-01 21:02:26,264 - performance_calculator_reliable - INFO - Conservative constraints: BTC=5.0% (max 25%)
+2025-10-01 21:02:27,218 - performance_calculator_reliable - INFO -   ✅ 2023-02-28: Return=0.0003, BTC=5.0%, Equity=50.0%
+2025-10-01 21:02:27,218 - performance_calculator_reliable - INFO - 🔄 Processing 4/13: 2023-03-31
+2025-10-01 21:02:27,218 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-03-31
+2025-10-01 21:02:27,218 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:27,424 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.010 (confidence: 0.37)
+2025-10-01 21:02:27,424 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:28,613 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.194 (confidence: 0.88)
+2025-10-01 21:02:28,613 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:29,308 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.003 (confidence: 0.71)
+2025-10-01 21:02:29,308 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.056 (confidence: 0.44)
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.64s
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.010 (confidence: 0.37)
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO -   GOLD: 0.194 (confidence: 0.88)
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.003 (confidence: 0.71)
+2025-10-01 21:02:29,856 - historical_sentiment_analyzer - INFO -   REIT: -0.056 (confidence: 0.44)
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO -     NIFTY50: 0.010
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO -     GOLD: 0.194
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO -     BITCOIN: 0.003
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO -     REIT: -0.056
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 48.41515470835901, 'Gold': 28.771059928892896, 'Bitcoin': 4.892951978161476, 'REITs': 17.920833384586622}
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.009999999999999998, 'Gold': 0.1944572067450242, 'Bitcoin': 0.0031354342529149454, 'REITs': -0.05599999999999999}
+2025-10-01 21:02:29,856 - performance_calculator_reliable - INFO - Conservative constraints: BTC=4.9% (max 25%)
+2025-10-01 21:02:30,826 - performance_calculator_reliable - INFO -   ✅ 2023-03-31: Return=0.0240, BTC=4.9%, Equity=48.4%
+2025-10-01 21:02:30,827 - performance_calculator_reliable - INFO - 🔄 Processing 5/13: 2023-04-28
+2025-10-01 21:02:30,827 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-04-28
+2025-10-01 21:02:30,827 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:31,027 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:02:31,028 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:32,051 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.024 (confidence: 0.77)
+2025-10-01 21:02:32,051 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:32,747 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.209 (confidence: 0.78)
+2025-10-01 21:02:32,747 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.063 (confidence: 0.44)
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.49s
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO -   GOLD: 0.024 (confidence: 0.77)
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.209 (confidence: 0.78)
+2025-10-01 21:02:33,313 - historical_sentiment_analyzer - INFO -   REIT: 0.063 (confidence: 0.44)
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO -     GOLD: 0.024
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO -     BITCOIN: 0.209
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO -     REIT: 0.063
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 46.29900529826585, 'Gold': 23.95294114467824, 'Bitcoin': 9.568234581094593, 'REITs': 20.179818975961325}
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.024359447053591644, 'Bitcoin': 0.20919031302119334, 'REITs': 0.063}
+2025-10-01 21:02:33,313 - performance_calculator_reliable - INFO - Conservative constraints: BTC=9.6% (max 25%)
+2025-10-01 21:02:34,302 - performance_calculator_reliable - INFO -   ✅ 2023-04-28: Return=-0.0117, BTC=9.6%, Equity=46.3%
+2025-10-01 21:02:34,302 - performance_calculator_reliable - INFO - 🔄 Processing 6/13: 2023-05-31
+2025-10-01 21:02:34,302 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-05-31
+2025-10-01 21:02:34,302 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:34,652 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:02:34,653 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:35,677 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.008 (confidence: 0.82)
+2025-10-01 21:02:35,677 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:36,618 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.055 (confidence: 0.71)
+2025-10-01 21:02:36,618 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.084 (confidence: 0.44)
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.98s
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO -   GOLD: -0.008 (confidence: 0.82)
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.055 (confidence: 0.71)
+2025-10-01 21:02:37,282 - historical_sentiment_analyzer - INFO -   REIT: -0.084 (confidence: 0.44)
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO -     GOLD: -0.008
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO -     BITCOIN: 0.055
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO -     REIT: -0.084
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 50.211887484913476, 'Gold': 25.154829669050006, 'Bitcoin': 6.475852826239528, 'REITs': 18.157430019796994}
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.008072286474318388, 'Bitcoin': 0.05536161331929186, 'REITs': -0.08399999999999999}
+2025-10-01 21:02:37,282 - performance_calculator_reliable - INFO - Conservative constraints: BTC=6.5% (max 25%)
+2025-10-01 21:02:38,357 - performance_calculator_reliable - INFO -   ✅ 2023-05-31: Return=0.0215, BTC=6.5%, Equity=50.0%
+2025-10-01 21:02:38,357 - performance_calculator_reliable - INFO - 🔄 Processing 7/13: 2023-06-30
+2025-10-01 21:02:38,357 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-06-30
+2025-10-01 21:02:38,357 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:38,585 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:02:38,585 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:39,523 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.044 (confidence: 0.82)
+2025-10-01 21:02:39,523 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:40,028 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.052 (confidence: 0.71)
+2025-10-01 21:02:40,028 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.028 (confidence: 0.44)
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.47s
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO -   GOLD: -0.044 (confidence: 0.82)
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.052 (confidence: 0.71)
+2025-10-01 21:02:40,831 - historical_sentiment_analyzer - INFO -   REIT: -0.028 (confidence: 0.44)
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO -     GOLD: -0.044
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO -     BITCOIN: 0.052
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO -     REIT: -0.028
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 49.61704364758114, 'Gold': 24.33705197768242, 'Bitcoin': 6.4026440178479, 'REITs': 19.643260356888533}
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': -0.043529241815391896, 'Bitcoin': 0.051630385790066416, 'REITs': -0.028000000000000004}
+2025-10-01 21:02:40,831 - performance_calculator_reliable - INFO - Conservative constraints: BTC=6.4% (max 25%)
+2025-10-01 21:02:41,919 - performance_calculator_reliable - INFO -   ✅ 2023-06-30: Return=0.0171, BTC=6.4%, Equity=49.6%
+2025-10-01 21:02:41,920 - performance_calculator_reliable - INFO - 🔄 Processing 8/13: 2023-07-31
+2025-10-01 21:02:41,920 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-07-31
+2025-10-01 21:02:41,920 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:42,143 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:02:42,143 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:43,211 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.108 (confidence: 0.88)
+2025-10-01 21:02:43,211 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:43,850 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.120 (confidence: 0.71)
+2025-10-01 21:02:43,850 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:44,392 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:02:44,392 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.47s
+2025-10-01 21:02:44,393 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:02:44,393 - historical_sentiment_analyzer - INFO -   GOLD: 0.108 (confidence: 0.88)
+2025-10-01 21:02:44,393 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.120 (confidence: 0.71)
+2025-10-01 21:02:44,393 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO -     GOLD: 0.108
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO -     BITCOIN: 0.120
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 45.71049778058878, 'Gold': 25.85775617149365, 'Bitcoin': 7.467483020865107, 'REITs': 20.964263027052464}
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.10761179689635031, 'Bitcoin': 0.11986813674697958, 'REITs': 0.09799999999999999}
+2025-10-01 21:02:44,393 - performance_calculator_reliable - INFO - Conservative constraints: BTC=7.5% (max 25%)
+2025-10-01 21:02:46,384 - performance_calculator_reliable - INFO -   ✅ 2023-07-31: Return=-0.0228, BTC=7.5%, Equity=45.7%
+2025-10-01 21:02:46,385 - performance_calculator_reliable - INFO - 🔄 Processing 9/13: 2023-08-31
+2025-10-01 21:02:46,385 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-08-31
+2025-10-01 21:02:46,385 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:46,652 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.41)
+2025-10-01 21:02:46,652 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:47,557 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.072 (confidence: 0.88)
+2025-10-01 21:02:47,557 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:48,095 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.013 (confidence: 0.71)
+2025-10-01 21:02:48,095 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.20s
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.41)
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO -   GOLD: 0.072 (confidence: 0.88)
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.013 (confidence: 0.71)
+2025-10-01 21:02:48,588 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO -     GOLD: 0.072
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO -     BITCOIN: 0.013
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 47.5581907029039, 'Gold': 25.755565271669813, 'Bitcoin': 5.1169231914829965, 'REITs': 21.569320833943284}
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.07228678139751879, 'Bitcoin': 0.013033922640747184, 'REITs': 0.09799999999999999}
+2025-10-01 21:02:48,588 - performance_calculator_reliable - INFO - Conservative constraints: BTC=5.1% (max 25%)
+2025-10-01 21:02:49,508 - performance_calculator_reliable - INFO -   ✅ 2023-08-31: Return=-0.0165, BTC=5.1%, Equity=47.6%
+2025-10-01 21:02:49,509 - performance_calculator_reliable - INFO - 🔄 Processing 10/13: 2023-09-29
+2025-10-01 21:02:49,509 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-09-29
+2025-10-01 21:02:49,509 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:49,712 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:02:49,712 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:50,542 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.202 (confidence: 0.88)
+2025-10-01 21:02:50,542 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:51,095 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.184 (confidence: 0.78)
+2025-10-01 21:02:51,095 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.112 (confidence: 0.44)
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.10s
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO -   GOLD: -0.202 (confidence: 0.88)
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.184 (confidence: 0.78)
+2025-10-01 21:02:51,607 - historical_sentiment_analyzer - INFO -   REIT: -0.112 (confidence: 0.44)
+2025-10-01 21:02:51,607 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:51,607 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:51,607 - performance_calculator_reliable - INFO -     GOLD: -0.202
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO -     BITCOIN: 0.184
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO -     REIT: -0.112
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 51.43490020965653, 'Gold': 20.724433252075404, 'Bitcoin': 9.968337576528832, 'REITs': 17.87232896173924}
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.20220749584723824, 'Bitcoin': 0.18373377455919612, 'REITs': -0.11199999999999999}
+2025-10-01 21:02:51,608 - performance_calculator_reliable - INFO - Conservative constraints: BTC=10.4% (max 25%)
+2025-10-01 21:02:52,507 - performance_calculator_reliable - INFO -   ✅ 2023-09-29: Return=0.0203, BTC=10.4%, Equity=50.0%
+2025-10-01 21:02:52,508 - performance_calculator_reliable - INFO - 🔄 Processing 11/13: 2023-10-31
+2025-10-01 21:02:52,508 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-10-31
+2025-10-01 21:02:52,508 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:52,771 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:02:52,771 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:53,553 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.045 (confidence: 0.82)
+2025-10-01 21:02:53,554 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:54,116 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.146 (confidence: 0.71)
+2025-10-01 21:02:54,116 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.140 (confidence: 0.44)
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.13s
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO -   GOLD: 0.045 (confidence: 0.82)
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.146 (confidence: 0.71)
+2025-10-01 21:02:54,642 - historical_sentiment_analyzer - INFO -   REIT: -0.140 (confidence: 0.44)
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO -     GOLD: 0.045
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO -     BITCOIN: 0.146
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO -     REIT: -0.140
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 49.118352277102325, 'Gold': 25.93052841715239, 'Bitcoin': 8.57833521337784, 'REITs': 16.37278409236744}
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.04528030533907434, 'Bitcoin': 0.1457995420258862, 'REITs': -0.13999999999999999}
+2025-10-01 21:02:54,643 - performance_calculator_reliable - INFO - Conservative constraints: BTC=8.6% (max 25%)
+2025-10-01 21:02:55,565 - performance_calculator_reliable - INFO -   ✅ 2023-10-31: Return=0.0602, BTC=8.6%, Equity=49.1%
+2025-10-01 21:02:55,565 - performance_calculator_reliable - INFO - 🔄 Processing 12/13: 2023-11-30
+2025-10-01 21:02:55,565 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-11-30
+2025-10-01 21:02:55,565 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:55,781 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:02:55,781 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:56,685 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.117 (confidence: 0.88)
+2025-10-01 21:02:56,685 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:02:57,213 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.095 (confidence: 0.71)
+2025-10-01 21:02:57,213 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.014 (confidence: 0.44)
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.11s
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO -   GOLD: 0.117 (confidence: 0.88)
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.095 (confidence: 0.71)
+2025-10-01 21:02:57,679 - historical_sentiment_analyzer - INFO -   REIT: -0.014 (confidence: 0.44)
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO -     GOLD: 0.117
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO -     BITCOIN: 0.095
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO -     REIT: -0.014
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 47.00591798200628, 'Gold': 26.929779952358185, 'Bitcoin': 7.117301279042238, 'REITs': 18.9470007865933}
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': 0.11715871450910266, 'Bitcoin': 0.09525511020644466, 'REITs': -0.013999999999999992}
+2025-10-01 21:02:57,679 - performance_calculator_reliable - INFO - Conservative constraints: BTC=7.1% (max 25%)
+2025-10-01 21:02:58,495 - performance_calculator_reliable - INFO -   ✅ 2023-11-30: Return=0.0669, BTC=7.1%, Equity=47.0%
+2025-10-01 21:02:58,496 - performance_calculator_reliable - INFO - 🔄 Processing 13/13: 2023-12-29
+2025-10-01 21:02:58,496 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-12-29
+2025-10-01 21:02:58,496 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:02:58,673 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:02:58,673 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:02:59,477 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.157 (confidence: 0.88)
+2025-10-01 21:02:59,477 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:00,022 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.064 (confidence: 0.71)
+2025-10-01 21:03:00,022 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.196 (confidence: 0.44)
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.02s
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO -   GOLD: 0.157 (confidence: 0.88)
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.064 (confidence: 0.71)
+2025-10-01 21:03:00,520 - historical_sentiment_analyzer - INFO -   REIT: 0.196 (confidence: 0.44)
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO -     GOLD: 0.157
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO -     BITCOIN: -0.064
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO -     REIT: 0.196
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Conservative
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 45.418753365844516, 'Gold': 26.83822874572339, 'Bitcoin': 4.6393006502394805, 'REITs': 23.103717238192612}
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.15699458901582522, 'Bitcoin': -0.06378943491998781, 'REITs': 0.196}
+2025-10-01 21:03:00,520 - performance_calculator_reliable - INFO - Conservative constraints: BTC=4.6% (max 25%)
+2025-10-01 21:03:01,381 - performance_calculator_reliable - INFO -   ✅ 2023-12-29: Return=-0.0228, BTC=4.6%, Equity=45.4%
+2025-10-01 21:03:01,381 - performance_calculator_reliable - INFO - 📊 Calculating FINAL benchmarks: 2023-01-01 to 2023-12-31
+2025-10-01 21:03:01,573 - performance_calculator_reliable - INFO -   ✅ Nifty50: 19.42% return (245 data points)
+2025-10-01 21:03:01,778 - performance_calculator_reliable - INFO -   ✅ Bitcoin: 153.57% return (364 data points)
+2025-10-01 21:03:01,981 - performance_calculator_reliable - INFO -   ✅ Gold: 11.76% return (250 data points)
+2025-10-01 21:03:02,226 - performance_calculator_reliable - INFO -   ✅ REIT: 11.74% return (250 data points)
+2025-10-01 21:03:02,226 - performance_calculator_reliable - INFO -   ✅ Equal Weight Portfolio: 49.12% return
+2025-10-01 21:03:02,228 - performance_calculator_reliable - INFO - 📁 Saved JSON results: backtest_results_final\backtest_results_conservative_20251001_210302.json
+2025-10-01 21:03:02,231 - performance_calculator_reliable - INFO - 📊 Saved CSV data: backtest_results_final\monthly_performance_conservative_20251001_210302.csv
+2025-10-01 21:03:02,231 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Conservative
+2025-10-01 21:03:02,231 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Conservative
+2025-10-01 21:03:02,231 - __main__ - INFO - SUCCESS: Conservative strategy completed with FINAL fixes
+2025-10-01 21:03:02,231 - performance_calculator_reliable - INFO - 🚀 FINAL BACKTEST: Balanced (2023-01-01 to 2023-12-31)
+2025-10-01 21:03:02,231 - performance_calculator_reliable - INFO - FINAL Portfolio Simulator initialized
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - INFO - ✅ Successfully imported nifty_technical: NiftyTechnicalAnalyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - INFO - ✅ Successfully imported fii_dii_flows: FIIDIIFlowsAnalyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - INFO - ✅ Successfully imported global_factors: GlobalFactorsAnalyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - INFO - ✅ Successfully imported market_sentiment: MarketSentimentAnalyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - WARNING - ❌ Failed to import rbi_policy from kpi_calculators.nifty_kpis.rbi_policy_analyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - INFO - ✅ Successfully imported gold_momentum: GoldMomentumAnalyzer
+2025-10-01 21:03:02,231 - historical_sentiment_analyzer - WARNING - ❌ Failed to import real_interest_rate from kpi_calculators.gold_kpis.real_interest_rate_sentiment
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - WARNING - ❌ Failed to import cot_positioning from kpi_calculators.gold_kpis.cot_positioning_analyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported currency_debasement: CurrencyDebasementAnalyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - WARNING - ❌ Failed to import central_bank_sentiment from kpi_calculators.gold_kpis.central_bank_sentiment
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_micro_momentum: BitcoinMicroMomentumAnalyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_funding_basis: BitcoinFundingBasisAnalyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_orderflow: BitcoinOrderflowAnalyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_technical: REITTechnicalMomentumAnalyzer
+2025-10-01 21:03:02,232 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_yield_spread: REITYieldSpreadAnalyzer
+2025-10-01 21:03:02,235 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_accumulation: REITAccumulationFlowAnalyzer
+2025-10-01 21:03:02,235 - historical_sentiment_analyzer - INFO - KPI Import Summary: 12/15 successful
+2025-10-01 21:03:02,235 - historical_sentiment_analyzer - INFO - Historical Sentiment Analyzer initialized with 12 KPIs
+2025-10-01 21:03:02,235 - performance_calculator_reliable - INFO - FINAL Benchmark Calculator initialized
+2025-10-01 21:03:02,235 - performance_calculator_reliable - INFO - FINAL Backtest Engine initialized with all fixes
+2025-10-01 21:03:02,235 - performance_calculator_reliable - INFO - 🚀 FINAL backtest: Balanced
+2025-10-01 21:03:02,235 - performance_calculator_reliable - INFO - 📅 Period: 2023-01-01 to 2023-12-31
+2025-10-01 21:03:02,236 - performance_calculator_reliable - INFO - 📈 Running full_period backtest: 13 months
+2025-10-01 21:03:02,236 - performance_calculator_reliable - INFO - 🔄 Processing 1/13: 2023-01-31
+2025-10-01 21:03:02,236 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:03:02,236 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:02,434 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:03:02,434 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:03,275 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.030 (confidence: 0.88)
+2025-10-01 21:03:03,275 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:03,976 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.051 (confidence: 0.71)
+2025-10-01 21:03:03,976 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.126 (confidence: 0.44)
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.35s
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO -   GOLD: 0.030 (confidence: 0.88)
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.051 (confidence: 0.71)
+2025-10-01 21:03:04,587 - historical_sentiment_analyzer - INFO -   REIT: 0.126 (confidence: 0.44)
+2025-10-01 21:03:04,587 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:04,587 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:04,587 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:03:04,587 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:03:04,587 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:03:04,588 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:04,588 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 33.7826544562809, 'Gold': 20.326312389674804, 'Bitcoin': 18.326345532470164, 'REITs': 27.564687621574123}
+2025-10-01 21:03:04,588 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:03:04,588 - performance_calculator_reliable - INFO - Balanced constraints: BTC=18.3% (max 25%)
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0297, BTC=18.3%, Equity=33.8%
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO - 🔄 Processing 2/13: 2023-01-31
+2025-10-01 21:03:05,532 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:03:05,532 - historical_sentiment_analyzer - INFO - 📋 Using cached sentiment for 2023-01-31
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:03:05,532 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:03:05,533 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:05,533 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 33.7826544562809, 'Gold': 20.326312389674804, 'Bitcoin': 18.326345532470164, 'REITs': 27.564687621574123}
+2025-10-01 21:03:05,533 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:03:05,533 - performance_calculator_reliable - INFO - Balanced constraints: BTC=18.3% (max 25%)
+2025-10-01 21:03:05,645 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0297, BTC=18.3%, Equity=33.8%
+2025-10-01 21:03:05,645 - performance_calculator_reliable - INFO - 🔄 Processing 3/13: 2023-02-28
+2025-10-01 21:03:05,645 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-02-28
+2025-10-01 21:03:05,645 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:05,861 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.000 (confidence: 0.37)
+2025-10-01 21:03:05,861 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:06,633 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.072 (confidence: 0.82)
+2025-10-01 21:03:06,633 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:07,148 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.086 (confidence: 0.71)
+2025-10-01 21:03:07,148 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.070 (confidence: 0.44)
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.01s
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.000 (confidence: 0.37)
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO -   GOLD: -0.072 (confidence: 0.82)
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.086 (confidence: 0.71)
+2025-10-01 21:03:07,657 - historical_sentiment_analyzer - INFO -   REIT: 0.070 (confidence: 0.44)
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO -     NIFTY50: 0.000
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO -     GOLD: -0.072
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO -     BITCOIN: -0.086
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO -     REIT: 0.070
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 35.785504172293976, 'Gold': 18.620048485781577, 'Bitcoin': 18.244097724528334, 'REITs': 27.35034961739611}
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.0, 'Gold': -0.0715467202980821, 'Bitcoin': -0.08625466078762943, 'REITs': 0.06999999999999998}
+2025-10-01 21:03:07,657 - performance_calculator_reliable - INFO - Balanced constraints: BTC=18.2% (max 25%)
+2025-10-01 21:03:08,663 - performance_calculator_reliable - INFO -   ✅ 2023-02-28: Return=0.0183, BTC=18.2%, Equity=35.8%
+2025-10-01 21:03:08,664 - performance_calculator_reliable - INFO - 🔄 Processing 4/13: 2023-03-31
+2025-10-01 21:03:08,664 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-03-31
+2025-10-01 21:03:08,664 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:08,881 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.010 (confidence: 0.37)
+2025-10-01 21:03:08,881 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:09,731 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.194 (confidence: 0.88)
+2025-10-01 21:03:09,731 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:10,262 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.003 (confidence: 0.71)
+2025-10-01 21:03:10,262 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.056 (confidence: 0.44)
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.07s
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.010 (confidence: 0.37)
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO -   GOLD: 0.194 (confidence: 0.88)
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.003 (confidence: 0.71)
+2025-10-01 21:03:10,736 - historical_sentiment_analyzer - INFO -   REIT: -0.056 (confidence: 0.44)
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO -     NIFTY50: 0.010
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO -     GOLD: 0.194
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO -     BITCOIN: 0.003
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO -     REIT: -0.056
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 33.96286972078916, 'Gold': 23.95363159970294, 'Bitcoin': 19.34523696573133, 'REITs': 22.738261713776573}
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.009999999999999998, 'Gold': 0.1944572067450242, 'Bitcoin': 0.0031354342529149454, 'REITs': -0.05599999999999999}
+2025-10-01 21:03:10,736 - performance_calculator_reliable - INFO - Balanced constraints: BTC=19.3% (max 25%)
+2025-10-01 21:03:11,652 - performance_calculator_reliable - INFO -   ✅ 2023-03-31: Return=0.0218, BTC=19.3%, Equity=34.0%
+2025-10-01 21:03:11,652 - performance_calculator_reliable - INFO - 🔄 Processing 5/13: 2023-04-28
+2025-10-01 21:03:11,652 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-04-28
+2025-10-01 21:03:11,652 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:11,844 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:03:11,844 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:12,747 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.024 (confidence: 0.77)
+2025-10-01 21:03:12,747 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:13,529 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.209 (confidence: 0.78)
+2025-10-01 21:03:13,529 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.063 (confidence: 0.44)
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.38s
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO -   GOLD: 0.024 (confidence: 0.77)
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.209 (confidence: 0.78)
+2025-10-01 21:03:14,030 - historical_sentiment_analyzer - INFO -   REIT: 0.063 (confidence: 0.44)
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO -     GOLD: 0.024
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO -     BITCOIN: 0.209
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO -     REIT: 0.063
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 32.26900369273074, 'Gold': 19.276273942833207, 'Bitcoin': 23.5982361866297, 'REITs': 24.85648617780636}
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.024359447053591644, 'Bitcoin': 0.20919031302119334, 'REITs': 0.063}
+2025-10-01 21:03:14,030 - performance_calculator_reliable - INFO - Balanced constraints: BTC=23.6% (max 25%)
+2025-10-01 21:03:14,903 - performance_calculator_reliable - INFO -   ✅ 2023-04-28: Return=-0.0281, BTC=23.6%, Equity=32.3%
+2025-10-01 21:03:14,903 - performance_calculator_reliable - INFO - 🔄 Processing 6/13: 2023-05-31
+2025-10-01 21:03:14,903 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-05-31
+2025-10-01 21:03:14,903 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:15,098 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:03:15,098 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:15,994 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.008 (confidence: 0.82)
+2025-10-01 21:03:15,994 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:17,138 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.055 (confidence: 0.71)
+2025-10-01 21:03:17,138 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:17,631 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.084 (confidence: 0.44)
+2025-10-01 21:03:17,631 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.73s
+2025-10-01 21:03:17,632 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:03:17,632 - historical_sentiment_analyzer - INFO -   GOLD: -0.008 (confidence: 0.82)
+2025-10-01 21:03:17,632 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.055 (confidence: 0.71)
+2025-10-01 21:03:17,632 - historical_sentiment_analyzer - INFO -   REIT: -0.084 (confidence: 0.44)
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO -     GOLD: -0.008
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO -     BITCOIN: 0.055
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO -     REIT: -0.084
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 34.99616400463667, 'Gold': 20.082921842291068, 'Bitcoin': 21.69157630651634, 'REITs': 23.229337846555932}
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.008072286474318388, 'Bitcoin': 0.05536161331929186, 'REITs': -0.08399999999999999}
+2025-10-01 21:03:17,632 - performance_calculator_reliable - INFO - Balanced constraints: BTC=21.7% (max 25%)
+2025-10-01 21:03:18,456 - performance_calculator_reliable - INFO -   ✅ 2023-05-31: Return=0.0399, BTC=21.7%, Equity=35.0%
+2025-10-01 21:03:18,456 - performance_calculator_reliable - INFO - 🔄 Processing 7/13: 2023-06-30
+2025-10-01 21:03:18,456 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-06-30
+2025-10-01 21:03:18,457 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:18,650 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:03:18,650 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:19,468 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.044 (confidence: 0.82)
+2025-10-01 21:03:19,468 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:20,059 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.052 (confidence: 0.71)
+2025-10-01 21:03:20,059 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.028 (confidence: 0.44)
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.14s
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO -   GOLD: -0.044 (confidence: 0.82)
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.052 (confidence: 0.71)
+2025-10-01 21:03:20,601 - historical_sentiment_analyzer - INFO -   REIT: -0.028 (confidence: 0.44)
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO -     GOLD: -0.044
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO -     BITCOIN: 0.052
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO -     REIT: -0.028
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:20,601 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 34.35026098678694, 'Gold': 19.24812442408436, 'Bitcoin': 21.669426678642097, 'REITs': 24.7321879104866}
+2025-10-01 21:03:20,602 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': -0.043529241815391896, 'Bitcoin': 0.051630385790066416, 'REITs': -0.028000000000000004}
+2025-10-01 21:03:20,602 - performance_calculator_reliable - INFO - Balanced constraints: BTC=21.7% (max 25%)
+2025-10-01 21:03:21,567 - performance_calculator_reliable - INFO -   ✅ 2023-06-30: Return=0.0075, BTC=21.7%, Equity=34.4%
+2025-10-01 21:03:21,567 - performance_calculator_reliable - INFO - 🔄 Processing 8/13: 2023-07-31
+2025-10-01 21:03:21,567 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-07-31
+2025-10-01 21:03:21,567 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:21,762 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:03:21,762 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:22,545 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.108 (confidence: 0.88)
+2025-10-01 21:03:22,545 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:23,158 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.120 (confidence: 0.71)
+2025-10-01 21:03:23,158 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.09s
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO -   GOLD: 0.108 (confidence: 0.88)
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.120 (confidence: 0.71)
+2025-10-01 21:03:23,658 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:03:23,658 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:23,658 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO -     GOLD: 0.108
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO -     BITCOIN: 0.120
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 31.703195089907847, 'Gold': 21.188655274600006, 'Bitcoin': 21.47478571154604, 'REITs': 25.633363923946106}
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.10761179689635031, 'Bitcoin': 0.11986813674697958, 'REITs': 0.09799999999999999}
+2025-10-01 21:03:23,659 - performance_calculator_reliable - INFO - Balanced constraints: BTC=21.5% (max 25%)
+2025-10-01 21:03:24,563 - performance_calculator_reliable - INFO -   ✅ 2023-07-31: Return=-0.0299, BTC=21.5%, Equity=31.7%
+2025-10-01 21:03:24,563 - performance_calculator_reliable - INFO - 🔄 Processing 9/13: 2023-08-31
+2025-10-01 21:03:24,563 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-08-31
+2025-10-01 21:03:24,563 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:24,755 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.41)
+2025-10-01 21:03:24,755 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:25,543 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.072 (confidence: 0.88)
+2025-10-01 21:03:25,544 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:26,142 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.013 (confidence: 0.71)
+2025-10-01 21:03:26,142 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.09s
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.41)
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO -   GOLD: 0.072 (confidence: 0.88)
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.013 (confidence: 0.71)
+2025-10-01 21:03:26,652 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO -     GOLD: 0.072
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO -     BITCOIN: 0.013
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:26,652 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 33.146617762629994, 'Gold': 20.95170762491184, 'Bitcoin': 19.528496131756906, 'REITs': 26.373178480701252}
+2025-10-01 21:03:26,653 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.07228678139751879, 'Bitcoin': 0.013033922640747184, 'REITs': 0.09799999999999999}
+2025-10-01 21:03:26,653 - performance_calculator_reliable - INFO - Balanced constraints: BTC=19.5% (max 25%)
+2025-10-01 21:03:27,506 - performance_calculator_reliable - INFO -   ✅ 2023-08-31: Return=-0.0151, BTC=19.5%, Equity=33.1%
+2025-10-01 21:03:27,506 - performance_calculator_reliable - INFO - 🔄 Processing 10/13: 2023-09-29
+2025-10-01 21:03:27,507 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-09-29
+2025-10-01 21:03:27,507 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:27,709 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:03:27,709 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:28,563 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.202 (confidence: 0.88)
+2025-10-01 21:03:28,563 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:29,153 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.184 (confidence: 0.78)
+2025-10-01 21:03:29,154 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:29,692 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.112 (confidence: 0.44)
+2025-10-01 21:03:29,692 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.19s
+2025-10-01 21:03:29,693 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:03:29,693 - historical_sentiment_analyzer - INFO -   GOLD: -0.202 (confidence: 0.88)
+2025-10-01 21:03:29,693 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.184 (confidence: 0.78)
+2025-10-01 21:03:29,693 - historical_sentiment_analyzer - INFO -   REIT: -0.112 (confidence: 0.44)
+2025-10-01 21:03:29,693 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:29,693 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:29,693 - performance_calculator_reliable - INFO -     GOLD: -0.202
+2025-10-01 21:03:29,693 - performance_calculator_reliable - INFO -     BITCOIN: 0.184
+2025-10-01 21:03:29,694 - performance_calculator_reliable - INFO -     REIT: -0.112
+2025-10-01 21:03:29,694 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:29,694 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 35.848566812790914, 'Gold': 15.528988786453532, 'Bitcoin': 25.55467097339445, 'REITs': 23.06777342736111}
+2025-10-01 21:03:29,694 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.20220749584723824, 'Bitcoin': 0.18373377455919612, 'REITs': -0.11199999999999999}
+2025-10-01 21:03:29,694 - performance_calculator_reliable - INFO - Balanced constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:30,651 - performance_calculator_reliable - INFO -   ✅ 2023-09-29: Return=0.0557, BTC=25.0%, Equity=36.0%
+2025-10-01 21:03:30,651 - performance_calculator_reliable - INFO - 🔄 Processing 11/13: 2023-10-31
+2025-10-01 21:03:30,652 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-10-31
+2025-10-01 21:03:30,652 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:30,892 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:03:30,892 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:31,854 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.045 (confidence: 0.82)
+2025-10-01 21:03:31,854 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:32,474 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.146 (confidence: 0.71)
+2025-10-01 21:03:32,474 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:32,998 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.140 (confidence: 0.44)
+2025-10-01 21:03:32,998 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.35s
+2025-10-01 21:03:32,998 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:03:32,998 - historical_sentiment_analyzer - INFO -   GOLD: 0.045 (confidence: 0.82)
+2025-10-01 21:03:32,999 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.146 (confidence: 0.71)
+2025-10-01 21:03:32,999 - historical_sentiment_analyzer - INFO -   REIT: -0.140 (confidence: 0.44)
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO -     GOLD: 0.045
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO -     BITCOIN: 0.146
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO -     REIT: -0.140
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:32,999 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 34.23400310222283, 'Gold': 20.96907869219256, 'Bitcoin': 23.462684388257333, 'REITs': 21.334233817327274}
+2025-10-01 21:03:33,000 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.04528030533907434, 'Bitcoin': 0.1457995420258862, 'REITs': -0.13999999999999999}
+2025-10-01 21:03:33,000 - performance_calculator_reliable - INFO - Balanced constraints: BTC=23.5% (max 25%)
+2025-10-01 21:03:33,940 - performance_calculator_reliable - INFO -   ✅ 2023-10-31: Return=0.0701, BTC=23.5%, Equity=34.2%
+2025-10-01 21:03:33,940 - performance_calculator_reliable - INFO - 🔄 Processing 12/13: 2023-11-30
+2025-10-01 21:03:33,940 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-11-30
+2025-10-01 21:03:33,941 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:34,131 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:03:34,131 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:35,052 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.117 (confidence: 0.88)
+2025-10-01 21:03:35,053 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:35,631 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.095 (confidence: 0.71)
+2025-10-01 21:03:35,631 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:36,187 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.014 (confidence: 0.44)
+2025-10-01 21:03:36,188 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.25s
+2025-10-01 21:03:36,188 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:03:36,188 - historical_sentiment_analyzer - INFO -   GOLD: 0.117 (confidence: 0.88)
+2025-10-01 21:03:36,188 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.095 (confidence: 0.71)
+2025-10-01 21:03:36,188 - historical_sentiment_analyzer - INFO -   REIT: -0.014 (confidence: 0.44)
+2025-10-01 21:03:36,188 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO -     GOLD: 0.117
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO -     BITCOIN: 0.095
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO -     REIT: -0.014
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 32.54255860292742, 'Gold': 22.108660159331894, 'Bitcoin': 21.580660658121094, 'REITs': 23.768120579619584}
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': 0.11715871450910266, 'Bitcoin': 0.09525511020644466, 'REITs': -0.013999999999999992}
+2025-10-01 21:03:36,189 - performance_calculator_reliable - INFO - Balanced constraints: BTC=21.6% (max 25%)
+2025-10-01 21:03:37,144 - performance_calculator_reliable - INFO -   ✅ 2023-11-30: Return=0.0762, BTC=21.6%, Equity=32.5%
+2025-10-01 21:03:37,145 - performance_calculator_reliable - INFO - 🔄 Processing 13/13: 2023-12-29
+2025-10-01 21:03:37,145 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-12-29
+2025-10-01 21:03:37,145 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:37,341 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:03:37,341 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:38,222 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.157 (confidence: 0.88)
+2025-10-01 21:03:38,223 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:38,885 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.064 (confidence: 0.71)
+2025-10-01 21:03:38,885 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.196 (confidence: 0.44)
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.27s
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO -   GOLD: 0.157 (confidence: 0.88)
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.064 (confidence: 0.71)
+2025-10-01 21:03:39,412 - historical_sentiment_analyzer - INFO -   REIT: 0.196 (confidence: 0.44)
+2025-10-01 21:03:39,412 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:39,412 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:03:39,412 - performance_calculator_reliable - INFO -     GOLD: 0.157
+2025-10-01 21:03:39,412 - performance_calculator_reliable - INFO -     BITCOIN: -0.064
+2025-10-01 21:03:39,412 - performance_calculator_reliable - INFO -     REIT: 0.196
+2025-10-01 21:03:39,413 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Balanced
+2025-10-01 21:03:39,413 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 31.973967602916435, 'Gold': 22.53233724989567, 'Bitcoin': 17.334000557285055, 'REITs': 28.159694589902834}
+2025-10-01 21:03:39,413 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.15699458901582522, 'Bitcoin': -0.06378943491998781, 'REITs': 0.196}
+2025-10-01 21:03:39,413 - performance_calculator_reliable - INFO - Balanced constraints: BTC=17.3% (max 25%)
+2025-10-01 21:03:40,339 - performance_calculator_reliable - INFO -   ✅ 2023-12-29: Return=-0.0216, BTC=17.3%, Equity=32.0%
+2025-10-01 21:03:40,339 - performance_calculator_reliable - INFO - 📊 Calculating FINAL benchmarks: 2023-01-01 to 2023-12-31
+2025-10-01 21:03:40,578 - performance_calculator_reliable - INFO -   ✅ Nifty50: 19.42% return (245 data points)
+2025-10-01 21:03:40,803 - performance_calculator_reliable - INFO -   ✅ Bitcoin: 153.57% return (364 data points)
+2025-10-01 21:03:41,042 - performance_calculator_reliable - INFO -   ✅ Gold: 11.76% return (250 data points)
+2025-10-01 21:03:41,303 - performance_calculator_reliable - INFO -   ✅ REIT: 11.74% return (250 data points)
+2025-10-01 21:03:41,303 - performance_calculator_reliable - INFO -   ✅ Equal Weight Portfolio: 49.12% return
+2025-10-01 21:03:41,307 - performance_calculator_reliable - INFO - 📁 Saved JSON results: backtest_results_final\backtest_results_balanced_20251001_210341.json
+2025-10-01 21:03:41,311 - performance_calculator_reliable - INFO - 📊 Saved CSV data: backtest_results_final\monthly_performance_balanced_20251001_210341.csv
+2025-10-01 21:03:41,311 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Balanced
+2025-10-01 21:03:41,312 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Balanced
+2025-10-01 21:03:41,312 - __main__ - INFO - SUCCESS: Balanced strategy completed with FINAL fixes
+2025-10-01 21:03:41,313 - performance_calculator_reliable - INFO - 🚀 FINAL BACKTEST: Aggressive (2023-01-01 to 2023-12-31)
+2025-10-01 21:03:41,313 - performance_calculator_reliable - INFO - FINAL Portfolio Simulator initialized
+2025-10-01 21:03:41,313 - historical_sentiment_analyzer - INFO - ✅ Successfully imported nifty_technical: NiftyTechnicalAnalyzer
+2025-10-01 21:03:41,313 - historical_sentiment_analyzer - INFO - ✅ Successfully imported fii_dii_flows: FIIDIIFlowsAnalyzer
+2025-10-01 21:03:41,313 - historical_sentiment_analyzer - INFO - ✅ Successfully imported global_factors: GlobalFactorsAnalyzer
+2025-10-01 21:03:41,313 - historical_sentiment_analyzer - INFO - ✅ Successfully imported market_sentiment: MarketSentimentAnalyzer
+2025-10-01 21:03:41,313 - historical_sentiment_analyzer - WARNING - ❌ Failed to import rbi_policy from kpi_calculators.nifty_kpis.rbi_policy_analyzer
+2025-10-01 21:03:41,314 - historical_sentiment_analyzer - INFO - ✅ Successfully imported gold_momentum: GoldMomentumAnalyzer
+2025-10-01 21:03:41,314 - historical_sentiment_analyzer - WARNING - ❌ Failed to import real_interest_rate from kpi_calculators.gold_kpis.real_interest_rate_sentiment
+2025-10-01 21:03:41,314 - historical_sentiment_analyzer - WARNING - ❌ Failed to import cot_positioning from kpi_calculators.gold_kpis.cot_positioning_analyzer
+2025-10-01 21:03:41,314 - historical_sentiment_analyzer - INFO - ✅ Successfully imported currency_debasement: CurrencyDebasementAnalyzer
+2025-10-01 21:03:41,316 - historical_sentiment_analyzer - WARNING - ❌ Failed to import central_bank_sentiment from kpi_calculators.gold_kpis.central_bank_sentiment
+2025-10-01 21:03:41,316 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_micro_momentum: BitcoinMicroMomentumAnalyzer
+2025-10-01 21:03:41,316 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_funding_basis: BitcoinFundingBasisAnalyzer
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - ✅ Successfully imported btc_orderflow: BitcoinOrderflowAnalyzer
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_technical: REITTechnicalMomentumAnalyzer
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_yield_spread: REITYieldSpreadAnalyzer
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - ✅ Successfully imported reit_accumulation: REITAccumulationFlowAnalyzer
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - KPI Import Summary: 12/15 successful
+2025-10-01 21:03:41,317 - historical_sentiment_analyzer - INFO - Historical Sentiment Analyzer initialized with 12 KPIs
+2025-10-01 21:03:41,317 - performance_calculator_reliable - INFO - FINAL Benchmark Calculator initialized
+2025-10-01 21:03:41,318 - performance_calculator_reliable - INFO - FINAL Backtest Engine initialized with all fixes
+2025-10-01 21:03:41,318 - performance_calculator_reliable - INFO - 🚀 FINAL backtest: Aggressive
+2025-10-01 21:03:41,318 - performance_calculator_reliable - INFO - 📅 Period: 2023-01-01 to 2023-12-31
+2025-10-01 21:03:41,321 - performance_calculator_reliable - INFO - 📈 Running full_period backtest: 13 months
+2025-10-01 21:03:41,321 - performance_calculator_reliable - INFO - 🔄 Processing 1/13: 2023-01-31
+2025-10-01 21:03:41,322 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:03:41,329 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:41,540 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:03:41,541 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:42,411 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.030 (confidence: 0.88)
+2025-10-01 21:03:42,411 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:43,035 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.051 (confidence: 0.71)
+2025-10-01 21:03:43,035 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:43,570 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.126 (confidence: 0.44)
+2025-10-01 21:03:43,571 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.24s
+2025-10-01 21:03:43,571 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:03:43,571 - historical_sentiment_analyzer - INFO -   GOLD: 0.030 (confidence: 0.88)
+2025-10-01 21:03:43,571 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.051 (confidence: 0.71)
+2025-10-01 21:03:43,571 - historical_sentiment_analyzer - INFO -   REIT: 0.126 (confidence: 0.44)
+2025-10-01 21:03:43,571 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:43,571 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:43,571 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 28.886617578559033, 'Gold': 15.430275511952935, 'Bitcoin': 33.01445616563577, 'REITs': 22.668650743852258}
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:03:43,572 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:44,758 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0257, BTC=25.0%, Equity=31.6%
+2025-10-01 21:03:44,758 - performance_calculator_reliable - INFO - 🔄 Processing 2/13: 2023-01-31
+2025-10-01 21:03:44,758 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-01-31
+2025-10-01 21:03:44,758 - historical_sentiment_analyzer - INFO - 📋 Using cached sentiment for 2023-01-31
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO -     GOLD: 0.030
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO -     BITCOIN: -0.051
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO -     REIT: 0.126
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:44,759 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 28.886617578559033, 'Gold': 15.430275511952935, 'Bitcoin': 33.01445616563577, 'REITs': 22.668650743852258}
+2025-10-01 21:03:44,760 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.0303169644070432, 'Bitcoin': -0.051380412763662564, 'REITs': 0.126}
+2025-10-01 21:03:44,760 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:44,884 - performance_calculator_reliable - INFO -   ✅ 2023-01-31: Return=-0.0257, BTC=25.0%, Equity=31.6%
+2025-10-01 21:03:44,884 - performance_calculator_reliable - INFO - 🔄 Processing 3/13: 2023-02-28
+2025-10-01 21:03:44,884 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-02-28
+2025-10-01 21:03:44,884 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:45,218 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.000 (confidence: 0.37)
+2025-10-01 21:03:45,218 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:46,214 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.072 (confidence: 0.82)
+2025-10-01 21:03:46,215 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:46,852 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.086 (confidence: 0.71)
+2025-10-01 21:03:46,852 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:47,624 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.070 (confidence: 0.44)
+2025-10-01 21:03:47,624 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.74s
+2025-10-01 21:03:47,625 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.000 (confidence: 0.37)
+2025-10-01 21:03:47,625 - historical_sentiment_analyzer - INFO -   GOLD: -0.072 (confidence: 0.82)
+2025-10-01 21:03:47,625 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.086 (confidence: 0.71)
+2025-10-01 21:03:47,625 - historical_sentiment_analyzer - INFO -   REIT: 0.070 (confidence: 0.44)
+2025-10-01 21:03:47,625 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:47,625 - performance_calculator_reliable - INFO -     NIFTY50: 0.000
+2025-10-01 21:03:47,625 - performance_calculator_reliable - INFO -     GOLD: -0.072
+2025-10-01 21:03:47,625 - performance_calculator_reliable - INFO -     BITCOIN: -0.086
+2025-10-01 21:03:47,625 - performance_calculator_reliable - INFO -     REIT: 0.070
+2025-10-01 21:03:47,626 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:47,626 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 30.673289290537692, 'Gold': 13.507833604025299, 'Bitcoin': 33.58074236979718, 'REITs': 22.238134735639825}
+2025-10-01 21:03:47,626 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.0, 'Gold': -0.0715467202980821, 'Bitcoin': -0.08625466078762943, 'REITs': 0.06999999999999998}
+2025-10-01 21:03:47,626 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:48,553 - performance_calculator_reliable - INFO -   ✅ 2023-02-28: Return=0.0304, BTC=25.0%, Equity=33.5%
+2025-10-01 21:03:48,553 - performance_calculator_reliable - INFO - 🔄 Processing 4/13: 2023-03-31
+2025-10-01 21:03:48,553 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-03-31
+2025-10-01 21:03:48,554 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:48,814 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: 0.010 (confidence: 0.37)
+2025-10-01 21:03:48,814 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:49,716 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.194 (confidence: 0.88)
+2025-10-01 21:03:49,716 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:50,322 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.003 (confidence: 0.71)
+2025-10-01 21:03:50,323 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:50,892 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.056 (confidence: 0.44)
+2025-10-01 21:03:50,893 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.34s
+2025-10-01 21:03:50,893 - historical_sentiment_analyzer - INFO -   NIFTY50: 0.010 (confidence: 0.37)
+2025-10-01 21:03:50,893 - historical_sentiment_analyzer - INFO -   GOLD: 0.194 (confidence: 0.88)
+2025-10-01 21:03:50,894 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.003 (confidence: 0.71)
+2025-10-01 21:03:50,894 - historical_sentiment_analyzer - INFO -   REIT: -0.056 (confidence: 0.44)
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO -     NIFTY50: 0.010
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO -     GOLD: 0.194
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO -     BITCOIN: 0.003
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO -     REIT: -0.056
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:50,894 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 29.14544139159921, 'Gold': 19.13620327051299, 'Bitcoin': 33.797521953301185, 'REITs': 17.920833384586622}
+2025-10-01 21:03:50,895 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': 0.009999999999999998, 'Gold': 0.1944572067450242, 'Bitcoin': 0.0031354342529149454, 'REITs': -0.05599999999999999}
+2025-10-01 21:03:50,895 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:51,891 - performance_calculator_reliable - INFO -   ✅ 2023-03-31: Return=0.0223, BTC=25.0%, Equity=32.1%
+2025-10-01 21:03:51,891 - performance_calculator_reliable - INFO - 🔄 Processing 5/13: 2023-04-28
+2025-10-01 21:03:51,891 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-04-28
+2025-10-01 21:03:51,891 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:52,114 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:03:52,115 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:52,978 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.024 (confidence: 0.77)
+2025-10-01 21:03:52,979 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:53,600 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.209 (confidence: 0.78)
+2025-10-01 21:03:53,600 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:54,647 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.063 (confidence: 0.44)
+2025-10-01 21:03:54,648 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.76s
+2025-10-01 21:03:54,648 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:03:54,648 - historical_sentiment_analyzer - INFO -   GOLD: 0.024 (confidence: 0.77)
+2025-10-01 21:03:54,648 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.209 (confidence: 0.78)
+2025-10-01 21:03:54,648 - historical_sentiment_analyzer - INFO -   REIT: 0.063 (confidence: 0.44)
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO -     GOLD: 0.024
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO -     BITCOIN: 0.209
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO -     REIT: 0.063
+2025-10-01 21:03:54,649 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:54,650 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 27.59233649088571, 'Gold': 14.599606740988168, 'Bitcoin': 37.628237792164796, 'REITs': 20.179818975961325}
+2025-10-01 21:03:54,650 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.024359447053591644, 'Bitcoin': 0.20919031302119334, 'REITs': 0.063}
+2025-10-01 21:03:54,650 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:55,946 - performance_calculator_reliable - INFO -   ✅ 2023-04-28: Return=-0.0291, BTC=25.0%, Equity=31.8%
+2025-10-01 21:03:55,947 - performance_calculator_reliable - INFO - 🔄 Processing 6/13: 2023-05-31
+2025-10-01 21:03:55,947 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-05-31
+2025-10-01 21:03:55,947 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:56,164 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:03:56,164 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:03:57,104 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.008 (confidence: 0.82)
+2025-10-01 21:03:57,104 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:03:57,737 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.055 (confidence: 0.71)
+2025-10-01 21:03:57,737 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.084 (confidence: 0.44)
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.33s
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO -   GOLD: -0.008 (confidence: 0.82)
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.055 (confidence: 0.71)
+2025-10-01 21:03:58,280 - historical_sentiment_analyzer - INFO -   REIT: -0.084 (confidence: 0.44)
+2025-10-01 21:03:58,280 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:03:58,280 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO -     GOLD: -0.008
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO -     BITCOIN: 0.055
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO -     REIT: -0.084
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 29.92425617787773, 'Gold': 15.011014015532131, 'Bitcoin': 36.90729978679315, 'REITs': 18.157430019796994}
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.008072286474318388, 'Bitcoin': 0.05536161331929186, 'REITs': -0.08399999999999999}
+2025-10-01 21:03:58,281 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:03:59,226 - performance_calculator_reliable - INFO -   ✅ 2023-05-31: Return=0.0433, BTC=25.0%, Equity=33.9%
+2025-10-01 21:03:59,227 - performance_calculator_reliable - INFO - 🔄 Processing 7/13: 2023-06-30
+2025-10-01 21:03:59,227 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-06-30
+2025-10-01 21:03:59,227 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:03:59,421 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:03:59,421 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:00,453 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.044 (confidence: 0.82)
+2025-10-01 21:04:00,454 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:01,106 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.052 (confidence: 0.71)
+2025-10-01 21:04:01,107 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:01,673 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.028 (confidence: 0.44)
+2025-10-01 21:04:01,673 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.45s
+2025-10-01 21:04:01,673 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:04:01,673 - historical_sentiment_analyzer - INFO -   GOLD: -0.044 (confidence: 0.82)
+2025-10-01 21:04:01,674 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.052 (confidence: 0.71)
+2025-10-01 21:04:01,674 - historical_sentiment_analyzer - INFO -   REIT: -0.028 (confidence: 0.44)
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO -     GOLD: -0.044
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO -     BITCOIN: 0.052
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO -     REIT: -0.028
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:01,674 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 29.261333433188874, 'Gold': 14.159196870486292, 'Bitcoin': 36.936209339436296, 'REITs': 19.643260356888533}
+2025-10-01 21:04:01,675 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': -0.043529241815391896, 'Bitcoin': 0.051630385790066416, 'REITs': -0.028000000000000004}
+2025-10-01 21:04:01,675 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:02,642 - performance_calculator_reliable - INFO -   ✅ 2023-06-30: Return=0.0056, BTC=25.0%, Equity=33.2%
+2025-10-01 21:04:02,642 - performance_calculator_reliable - INFO - 🔄 Processing 8/13: 2023-07-31
+2025-10-01 21:04:02,642 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-07-31
+2025-10-01 21:04:02,642 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:02,874 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:04:02,874 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:03,789 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.108 (confidence: 0.88)
+2025-10-01 21:04:03,789 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:04,378 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.120 (confidence: 0.71)
+2025-10-01 21:04:04,378 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:04,908 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:04:04,908 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.27s
+2025-10-01 21:04:04,908 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:04:04,908 - historical_sentiment_analyzer - INFO -   GOLD: 0.108 (confidence: 0.88)
+2025-10-01 21:04:04,908 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.120 (confidence: 0.71)
+2025-10-01 21:04:04,909 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO -     GOLD: 0.108
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO -     BITCOIN: 0.120
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 27.0340941930142, 'Gold': 16.519554377706363, 'Bitcoin': 35.48208840222698, 'REITs': 20.964263027052464}
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.10761179689635031, 'Bitcoin': 0.11986813674697958, 'REITs': 0.09799999999999999}
+2025-10-01 21:04:04,909 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:06,049 - performance_calculator_reliable - INFO -   ✅ 2023-07-31: Return=-0.0316, BTC=25.0%, Equity=30.5%
+2025-10-01 21:04:06,049 - performance_calculator_reliable - INFO - 🔄 Processing 9/13: 2023-08-31
+2025-10-01 21:04:06,049 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-08-31
+2025-10-01 21:04:06,049 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:06,270 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.41)
+2025-10-01 21:04:06,270 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:07,085 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.072 (confidence: 0.88)
+2025-10-01 21:04:07,085 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:07,675 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.013 (confidence: 0.71)
+2025-10-01 21:04:07,675 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.098 (confidence: 0.44)
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.08s
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.41)
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO -   GOLD: 0.072 (confidence: 0.88)
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.013 (confidence: 0.71)
+2025-10-01 21:04:08,133 - historical_sentiment_analyzer - INFO -   REIT: 0.098 (confidence: 0.44)
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO -     GOLD: 0.072
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO -     BITCOIN: 0.013
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO -     REIT: 0.098
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 28.342760115872025, 'Gold': 16.14784997815387, 'Bitcoin': 33.940069072030816, 'REITs': 21.569320833943284}
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.07228678139751879, 'Bitcoin': 0.013033922640747184, 'REITs': 0.09799999999999999}
+2025-10-01 21:04:08,134 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:09,033 - performance_calculator_reliable - INFO -   ✅ 2023-08-31: Return=-0.0112, BTC=25.0%, Equity=31.3%
+2025-10-01 21:04:09,034 - performance_calculator_reliable - INFO - 🔄 Processing 10/13: 2023-09-29
+2025-10-01 21:04:09,034 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-09-29
+2025-10-01 21:04:09,034 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:09,247 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.39)
+2025-10-01 21:04:09,247 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:10,053 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: -0.202 (confidence: 0.88)
+2025-10-01 21:04:10,053 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:10,574 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.184 (confidence: 0.78)
+2025-10-01 21:04:10,574 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:11,195 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.112 (confidence: 0.44)
+2025-10-01 21:04:11,195 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.16s
+2025-10-01 21:04:11,195 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.39)
+2025-10-01 21:04:11,196 - historical_sentiment_analyzer - INFO -   GOLD: -0.202 (confidence: 0.88)
+2025-10-01 21:04:11,196 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.184 (confidence: 0.78)
+2025-10-01 21:04:11,196 - historical_sentiment_analyzer - INFO -   REIT: -0.112 (confidence: 0.44)
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO -     GOLD: -0.202
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO -     BITCOIN: 0.184
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO -     REIT: -0.112
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 30.65312234716904, 'Gold': 10.333544320831658, 'Bitcoin': 41.14100437026006, 'REITs': 17.87232896173924}
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': -0.20220749584723824, 'Bitcoin': 0.18373377455919612, 'REITs': -0.11199999999999999}
+2025-10-01 21:04:11,196 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:12,044 - performance_calculator_reliable - INFO -   ✅ 2023-09-29: Return=0.0557, BTC=25.0%, Equity=36.0%
+2025-10-01 21:04:12,044 - performance_calculator_reliable - INFO - 🔄 Processing 11/13: 2023-10-31
+2025-10-01 21:04:12,044 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-10-31
+2025-10-01 21:04:12,044 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:12,229 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.020 (confidence: 0.37)
+2025-10-01 21:04:12,230 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:12,983 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.045 (confidence: 0.82)
+2025-10-01 21:04:12,983 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:13,485 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.146 (confidence: 0.71)
+2025-10-01 21:04:13,485 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.140 (confidence: 0.44)
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 1.92s
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.020 (confidence: 0.37)
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO -   GOLD: 0.045 (confidence: 0.82)
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.146 (confidence: 0.71)
+2025-10-01 21:04:13,964 - historical_sentiment_analyzer - INFO -   REIT: -0.140 (confidence: 0.44)
+2025-10-01 21:04:13,964 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:13,964 - performance_calculator_reliable - INFO -     NIFTY50: -0.020
+2025-10-01 21:04:13,964 - performance_calculator_reliable - INFO -     GOLD: 0.045
+2025-10-01 21:04:13,964 - performance_calculator_reliable - INFO -     BITCOIN: 0.146
+2025-10-01 21:04:13,964 - performance_calculator_reliable - INFO -     REIT: -0.140
+2025-10-01 21:04:13,965 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:13,965 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 29.272553377263, 'Gold': 16.00762896723273, 'Bitcoin': 38.347033563136826, 'REITs': 16.37278409236744}
+2025-10-01 21:04:13,965 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.020000000000000004, 'Gold': 0.04528030533907434, 'Bitcoin': 0.1457995420258862, 'REITs': -0.13999999999999999}
+2025-10-01 21:04:13,965 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:14,859 - performance_calculator_reliable - INFO -   ✅ 2023-10-31: Return=0.0705, BTC=25.0%, Equity=33.7%
+2025-10-01 21:04:14,860 - performance_calculator_reliable - INFO - 🔄 Processing 12/13: 2023-11-30
+2025-10-01 21:04:14,860 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-11-30
+2025-10-01 21:04:14,860 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:15,046 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.050 (confidence: 0.41)
+2025-10-01 21:04:15,046 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:15,803 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.117 (confidence: 0.88)
+2025-10-01 21:04:15,803 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:16,236 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: 0.095 (confidence: 0.71)
+2025-10-01 21:04:16,236 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:16,783 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: -0.014 (confidence: 0.44)
+2025-10-01 21:04:16,783 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 1.92s
+2025-10-01 21:04:16,784 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.050 (confidence: 0.41)
+2025-10-01 21:04:16,784 - historical_sentiment_analyzer - INFO -   GOLD: 0.117 (confidence: 0.88)
+2025-10-01 21:04:16,784 - historical_sentiment_analyzer - INFO -   BITCOIN: 0.095 (confidence: 0.71)
+2025-10-01 21:04:16,784 - historical_sentiment_analyzer - INFO -   REIT: -0.014 (confidence: 0.44)
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO -     NIFTY50: -0.050
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO -     GOLD: 0.117
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO -     BITCOIN: 0.095
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO -     REIT: -0.014
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 27.721438809901137, 'Gold': 17.28754036630561, 'Bitcoin': 36.04402003719995, 'REITs': 18.9470007865933}
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.05, 'Gold': 0.11715871450910266, 'Bitcoin': 0.09525511020644466, 'REITs': -0.013999999999999992}
+2025-10-01 21:04:16,784 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=25.0% (max 25%)
+2025-10-01 21:04:17,686 - performance_calculator_reliable - INFO -   ✅ 2023-11-30: Return=0.0781, BTC=25.0%, Equity=31.4%
+2025-10-01 21:04:17,687 - performance_calculator_reliable - INFO - 🔄 Processing 13/13: 2023-12-29
+2025-10-01 21:04:17,687 - historical_sentiment_analyzer - INFO - 🔍 Analyzing sentiment for 2023-12-29
+2025-10-01 21:04:17,687 - historical_sentiment_analyzer - INFO - 📊 Analyzing NIFTY50 sentiment
+2025-10-01 21:04:17,871 - historical_sentiment_analyzer - INFO -   📊 NIFTY50 Composite: -0.042 (confidence: 0.41)
+2025-10-01 21:04:17,871 - historical_sentiment_analyzer - INFO - 📊 Analyzing GOLD sentiment
+2025-10-01 21:04:18,640 - historical_sentiment_analyzer - INFO -   📊 GOLD Composite: 0.157 (confidence: 0.88)
+2025-10-01 21:04:18,640 - historical_sentiment_analyzer - INFO - 📊 Analyzing BITCOIN sentiment
+2025-10-01 21:04:20,171 - historical_sentiment_analyzer - INFO -   📊 BITCOIN Composite: -0.064 (confidence: 0.71)
+2025-10-01 21:04:20,172 - historical_sentiment_analyzer - INFO - 📊 Analyzing REIT sentiment
+2025-10-01 21:04:20,660 - historical_sentiment_analyzer - INFO -   📊 REIT Composite: 0.196 (confidence: 0.44)
+2025-10-01 21:04:20,660 - historical_sentiment_analyzer - INFO - ✅ Sentiment analysis completed in 2.97s
+2025-10-01 21:04:20,660 - historical_sentiment_analyzer - INFO -   NIFTY50: -0.042 (confidence: 0.41)
+2025-10-01 21:04:20,660 - historical_sentiment_analyzer - INFO -   GOLD: 0.157 (confidence: 0.88)
+2025-10-01 21:04:20,660 - historical_sentiment_analyzer - INFO -   BITCOIN: -0.064 (confidence: 0.71)
+2025-10-01 21:04:20,661 - historical_sentiment_analyzer - INFO -   REIT: 0.196 (confidence: 0.44)
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO -   📊 KPIs analyzed: 12
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO -     NIFTY50: -0.042
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO -     GOLD: 0.157
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO -     BITCOIN: -0.064
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO -     REIT: 0.196
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO - Creating ENHANCED sentiment allocation for Aggressive
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO - ENHANCED Sentiment allocation: {'Equities': 27.264988574504585, 'Gold': 17.823358221483822, 'Bitcoin': 31.460937642520598, 'REITs': 23.45071556149099}
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO - Sentiment inputs: {'Equities': -0.042, 'Gold': 0.15699458901582522, 'Bitcoin': -0.06378943491998781, 'REITs': 0.196}
+2025-10-01 21:04:20,661 - performance_calculator_reliable - INFO - Aggressive constraints: BTC=24.8% (max 25%)
+2025-10-01 21:04:21,629 - performance_calculator_reliable - INFO -   ✅ 2023-12-29: Return=-0.0198, BTC=24.8%, Equity=30.0%
+2025-10-01 21:04:21,629 - performance_calculator_reliable - INFO - 📊 Calculating FINAL benchmarks: 2023-01-01 to 2023-12-31
+2025-10-01 21:04:21,824 - performance_calculator_reliable - INFO -   ✅ Nifty50: 19.42% return (245 data points)
+2025-10-01 21:04:22,128 - performance_calculator_reliable - INFO -   ✅ Bitcoin: 153.57% return (364 data points)
+2025-10-01 21:04:22,327 - performance_calculator_reliable - INFO -   ✅ Gold: 11.76% return (250 data points)
+2025-10-01 21:04:22,551 - performance_calculator_reliable - INFO -   ✅ REIT: 11.74% return (250 data points)
+2025-10-01 21:04:22,551 - performance_calculator_reliable - INFO -   ✅ Equal Weight Portfolio: 49.12% return
+2025-10-01 21:04:22,553 - performance_calculator_reliable - INFO - 📁 Saved JSON results: backtest_results_final\backtest_results_aggressive_20251001_210422.json
+2025-10-01 21:04:22,555 - performance_calculator_reliable - INFO - 📊 Saved CSV data: backtest_results_final\monthly_performance_aggressive_20251001_210422.csv
+2025-10-01 21:04:22,555 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Aggressive
+2025-10-01 21:04:22,555 - performance_calculator_reliable - INFO - ✅ FINAL backtest completed for Aggressive
+2025-10-01 21:04:22,556 - __main__ - INFO - SUCCESS: Aggressive strategy completed with FINAL fixes
+2025-10-01 21:04:22,557 - __main__ - INFO - 📁 Saved comprehensive analysis: backtest_results_final\comprehensive_analysis_20251001_210422.json
+2025-10-01 21:04:22,559 - __main__ - INFO - 📊 Saved strategy summary: backtest_results_final\strategy_performance_summary_20251001_210422.csv
+2025-10-01 21:04:22,560 - __main__ - INFO - FINAL comprehensive backtesting system completed successfully

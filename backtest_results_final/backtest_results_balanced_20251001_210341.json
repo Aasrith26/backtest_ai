@@ -1,0 +1,383 @@
+{
+  "strategy_results": {
+    "performance_summary": {
+      "total_return": 0.1336137647778768,
+      "annualized_return": 0.12273041193640344,
+      "volatility": 0.1325323020632666,
+      "sharpe_ratio": 0.9260415010207544,
+      "max_drawdown": -0.04459550670973833,
+      "months_analyzed": 13,
+      "win_rate": 0.5384615384615384
+    },
+    "monthly_records": [
+      {
+        "date": "2023-01-31",
+        "returns_by_asset": {
+          "Equities": -0.01529976637712325,
+          "Gold": -0.057991201574381215,
+          "Bitcoin": 0.016543977156115202,
+          "REITs": -0.05733759141494986
+        },
+        "allocation": {
+          "Equities": 33.7826544562809,
+          "Gold": 20.326312389674804,
+          "Bitcoin": 18.326345532470164,
+          "REITs": 27.564687621574123
+        },
+        "total_return": -0.029729161543159365,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": 0.0303169644070432,
+          "BITCOIN": -0.051380412763662564,
+          "REIT": 0.126
+        }
+      },
+      {
+        "date": "2023-01-31",
+        "returns_by_asset": {
+          "Equities": -0.015255853104841845,
+          "Gold": -0.05796783313632959,
+          "Bitcoin": 0.01657734542845285,
+          "REITs": -0.05732476797684199
+        },
+        "allocation": {
+          "Equities": 33.7826544562809,
+          "Gold": 20.326312389674804,
+          "Bitcoin": 18.326345532470164,
+          "REITs": 27.564687621574123
+        },
+        "total_return": -0.029699926606861535,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": 0.0303169644070432,
+          "BITCOIN": -0.051380412763662564,
+          "REIT": 0.126
+        }
+      },
+      {
+        "date": "2023-02-28",
+        "returns_by_asset": {
+          "Equities": -0.018401769562745838,
+          "Gold": 0.07167245735079811,
+          "Bitcoin": 0.1724830285440416,
+          "REITs": -0.07269307103369027
+        },
+        "allocation": {
+          "Equities": 35.785504172293976,
+          "Gold": 18.620048485781577,
+          "Bitcoin": 18.244097724528334,
+          "REITs": 27.35034961739611
+        },
+        "total_return": 0.018346443505482063,
+        "sentiment_scores": {
+          "NIFTY50": 0.0,
+          "GOLD": -0.0715467202980821,
+          "BITCOIN": -0.08625466078762943,
+          "REIT": 0.06999999999999998
+        }
+      },
+      {
+        "date": "2023-03-31",
+        "returns_by_asset": {
+          "Equities": 0.04061647187361007,
+          "Gold": 0.008596854737677453,
+          "Bitcoin": 0.027032587206166005,
+          "REITs": 0.0031080686727520354
+        },
+        "allocation": {
+          "Equities": 33.96286972078916,
+          "Gold": 23.95363159970294,
+          "Bitcoin": 19.34523696573133,
+          "REITs": 22.738261713776573
+        },
+        "total_return": 0.02179001718269507,
+        "sentiment_scores": {
+          "NIFTY50": 0.009999999999999998,
+          "GOLD": 0.1944572067450242,
+          "BITCOIN": 0.0031354342529149454,
+          "REIT": -0.05599999999999999
+        }
+      },
+      {
+        "date": "2023-04-28",
+        "returns_by_asset": {
+          "Equities": 0.02403524001804681,
+          "Gold": -0.021019083859381303,
+          "Bitcoin": -0.08427096347596905,
+          "REITs": -0.048029540063929024
+        },
+        "allocation": {
+          "Equities": 32.26900369273074,
+          "Gold": 19.276273942833207,
+          "Bitcoin": 23.5982361866297,
+          "REITs": 24.85648617780636
+        },
+        "total_return": -0.02812068068109007,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": 0.024359447053591644,
+          "BITCOIN": 0.20919031302119334,
+          "REIT": 0.063
+        }
+      },
+      {
+        "date": "2023-05-31",
+        "returns_by_asset": {
+          "Equities": 0.02360186885600659,
+          "Gold": -0.028689919462766375,
+          "Bitcoin": 0.11849648669921457,
+          "REITs": 0.050471252824820616
+        },
+        "allocation": {
+          "Equities": 34.99616400463667,
+          "Gold": 20.082921842291068,
+          "Bitcoin": 21.69157630651634,
+          "REITs": 23.229337846555932
+        },
+        "total_return": 0.03992586829765181,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": -0.008072286474318388,
+          "BITCOIN": 0.05536161331929186,
+          "REIT": -0.08399999999999999
+        }
+      },
+      {
+        "date": "2023-06-30",
+        "returns_by_asset": {
+          "Equities": 0.023812435220476706,
+          "Gold": 0.020133797919858688,
+          "Bitcoin": -0.03675978928143069,
+          "REITs": 0.013755238584062714
+        },
+        "allocation": {
+          "Equities": 34.35026098678694,
+          "Gold": 19.24812442408436,
+          "Bitcoin": 21.669426678642097,
+          "REITs": 24.7321879104866
+        },
+        "total_return": 0.007491347989034617,
+        "sentiment_scores": {
+          "NIFTY50": -0.05,
+          "GOLD": -0.043529241815391896,
+          "BITCOIN": 0.051630385790066416,
+          "REIT": -0.028000000000000004
+        }
+      },
+      {
+        "date": "2023-07-31",
+        "returns_by_asset": {
+          "Equities": -0.020584039247164003,
+          "Gold": -0.011142133207309397,
+          "Bitcoin": -0.06612613028780663,
+          "REITs": -0.026629267561707075
+        },
+        "allocation": {
+          "Equities": 31.703195089907847,
+          "Gold": 21.188655274600006,
+          "Bitcoin": 21.47478571154604,
+          "REITs": 25.633363923946106
+        },
+        "total_return": -0.029913088158463046,
+        "sentiment_scores": {
+          "NIFTY50": -0.042,
+          "GOLD": 0.10761179689635031,
+          "BITCOIN": 0.11986813674697958,
+          "REIT": 0.09799999999999999
+        }
+      },
+      {
+        "date": "2023-08-31",
+        "returns_by_asset": {
+          "Equities": 0.019962865903930257,
+          "Gold": -0.04760704586937036,
+          "Bitcoin": 0.03779174862495533,
+          "REITs": -0.0726413914853514
+        },
+        "allocation": {
+          "Equities": 33.146617762629994,
+          "Gold": 20.95170762491184,
+          "Bitcoin": 19.528496131756906,
+          "REITs": 26.373178480701252
+        },
+        "total_return": -0.015135157862714948,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": 0.07228678139751879,
+          "BITCOIN": 0.013033922640747184,
+          "REIT": 0.09799999999999999
+        }
+      },
+      {
+        "date": "2023-09-29",
+        "returns_by_asset": {
+          "Equities": -0.030111273421085223,
+          "Gold": 0.08571307717354355,
+          "Bitcoin": 0.26669113271794426,
+          "REITs": -0.05830281141879038
+        },
+        "allocation": {
+          "Equities": 36.03345713725573,
+          "Gold": 15.713879110918349,
+          "Bitcoin": 25.0,
+          "REITs": 23.252663751825928
+        },
+        "total_return": 0.05573454301004373,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": -0.20220749584723824,
+          "BITCOIN": 0.18373377455919612,
+          "REIT": -0.11199999999999999
+        }
+      },
+      {
+        "date": "2023-10-31",
+        "returns_by_asset": {
+          "Equities": 0.053294008076975014,
+          "Gold": 0.029578792483049607,
+          "Bitcoin": 0.09202909288846685,
+          "REITs": 0.11271667759036234
+        },
+        "allocation": {
+          "Equities": 34.23400310222283,
+          "Gold": 20.96907869219256,
+          "Bitcoin": 23.462684388257333,
+          "REITs": 21.334233817327274
+        },
+        "total_return": 0.07008680780838951,
+        "sentiment_scores": {
+          "NIFTY50": -0.020000000000000004,
+          "GOLD": 0.04528030533907434,
+          "BITCOIN": 0.1457995420258862,
+          "REIT": -0.13999999999999999
+        }
+      },
+      {
+        "date": "2023-11-30",
+        "returns_by_asset": {
+          "Equities": 0.07937554225054301,
+          "Gold": 0.012815484444692448,
+          "Bitcoin": 0.11630819346012941,
+          "REITs": 0.09444141398808681
+        },
+        "allocation": {
+          "Equities": 32.54255860292742,
+          "Gold": 22.108660159331894,
+          "Bitcoin": 21.580660658121094,
+          "REITs": 23.768120579619584
+        },
+        "total_return": 0.07621118995893118,
+        "sentiment_scores": {
+          "NIFTY50": -0.05,
+          "GOLD": 0.11715871450910266,
+          "BITCOIN": 0.09525511020644466,
+          "REIT": -0.013999999999999992
+        }
+      },
+      {
+        "date": "2023-12-29",
+        "returns_by_asset": {
+          "Equities": -0.017433877055012124,
+          "Gold": -0.021762874267413947,
+          "Bitcoin": -0.0015368983740600974,
+          "REITs": -0.03872740083134662
+        },
+        "allocation": {
+          "Equities": 31.973967602916435,
+          "Gold": 22.53233724989567,
+          "Bitcoin": 17.334000557285055,
+          "REITs": 28.159694589902834
+        },
+        "total_return": -0.02164991019614551,
+        "sentiment_scores": {
+          "NIFTY50": -0.042,
+          "GOLD": 0.15699458901582522,
+          "BITCOIN": -0.06378943491998781,
+          "REIT": 0.196
+        }
+      }
+    ],
+    "period_type": "full_period",
+    "months_analyzed": 13
+  },
+  "benchmark_results": {
+    "Nifty50": {
+      "total_return": 0.1942003590389879,
+      "volatility": 0.11926770189208902,
+      "sharpe_ratio": 1.967615375420927,
+      "asset_class": "individual",
+      "start_price": 18197.44921875,
+      "end_price": 21731.400390625,
+      "data_points": 245
+    },
+    "Bitcoin": {
+      "total_return": 1.5357413104565638,
+      "volatility": 0.42348988128319226,
+      "sharpe_ratio": 1.7657736242578526,
+      "asset_class": "individual",
+      "start_price": 16625.080078125,
+      "end_price": 42156.90234375,
+      "data_points": 364
+    },
+    "Gold": {
+      "total_return": 0.11756109492205048,
+      "volatility": 0.14942699790197014,
+      "sharpe_ratio": 0.5317579760631771,
+      "asset_class": "individual",
+      "start_price": 171.05999755859375,
+      "end_price": 191.1699981689453,
+      "data_points": 250
+    },
+    "REIT": {
+      "total_return": 0.11743451383798577,
+      "volatility": 0.21968027415089056,
+      "sharpe_ratio": 0.16187180030000994,
+      "asset_class": "individual",
+      "start_price": 73.84746551513672,
+      "end_price": 82.51970672607422,
+      "data_points": 250
+    },
+    "Equal_Weight_Portfolio": {
+      "total_return": 0.49123431956389696,
+      "volatility": 0.0,
+      "sharpe_ratio": 0.0,
+      "asset_class": "equal_weight_portfolio",
+      "components": 4
+    }
+  },
+  "risk_profile": "Balanced",
+  "config": {
+    "start_date": "2023-01-01",
+    "end_date": "2023-12-31",
+    "initial_capital": 100000,
+    "rebalance_frequency": "monthly",
+    "transaction_cost_bps": 5,
+    "min_trade_threshold": 1.0,
+    "enable_sentiment_analysis": true,
+    "validation_split": 0.8,
+    "risk_profiles": {
+      "Conservative": {
+        "max_bitcoin_allocation": 10,
+        "max_single_asset": 60,
+        "min_equity_allocation": 40,
+        "volatility_target": 0.1,
+        "sentiment_amplifier": 0.8
+      },
+      "Balanced": {
+        "max_bitcoin_allocation": 25,
+        "max_single_asset": 50,
+        "min_equity_allocation": 30,
+        "volatility_target": 0.15,
+        "sentiment_amplifier": 1.2
+      },
+      "Aggressive": {
+        "max_bitcoin_allocation": 40,
+        "max_single_asset": 50,
+        "min_equity_allocation": 20,
+        "volatility_target": 0.25,
+        "sentiment_amplifier": 1.8
+      }
+    }
+  },
+  "analysis_timestamp": "2025-10-01T21:03:41.303620"
+}

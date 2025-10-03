@@ -1,0 +1,89 @@
+{
+  "analysis_timestamp": "2025-10-01T21:04:22.557123",
+  "strategies_analyzed": [
+    "Conservative",
+    "Balanced",
+    "Aggressive"
+  ],
+  "performance_summary": {
+    "Conservative": {
+      "total_return": 0.0642365369666622,
+      "annualized_return": 0.05915203758423626,
+      "volatility": 0.11044479861087649,
+      "sharpe_ratio": 0.5355801117682606,
+      "max_drawdown": -0.03893987944842088,
+      "months_analyzed": 13,
+      "win_rate": 0.5384615384615384
+    },
+    "Balanced": {
+      "total_return": 0.1336137647778768,
+      "annualized_return": 0.12273041193640344,
+      "volatility": 0.1325323020632666,
+      "sharpe_ratio": 0.9260415010207544,
+      "max_drawdown": -0.04459550670973833,
+      "months_analyzed": 13,
+      "win_rate": 0.5384615384615384
+    },
+    "Aggressive": {
+      "total_return": 0.16504003869219708,
+      "annualized_return": 0.1514304452310209,
+      "volatility": 0.13292649226012207,
+      "sharpe_ratio": 1.139204402796462,
+      "max_drawdown": -0.042438240931226355,
+      "months_analyzed": 13,
+      "win_rate": 0.5384615384615384
+    }
+  },
+  "benchmark_comparison": {
+    "Nifty50": {
+      "total_return": 0.1942003590389879,
+      "volatility": 0.11926770189208902,
+      "sharpe_ratio": 1.967615375420927,
+      "asset_class": "individual",
+      "start_price": 18197.44921875,
+      "end_price": 21731.400390625,
+      "data_points": 245
+    },
+    "Bitcoin": {
+      "total_return": 1.5357413104565638,
+      "volatility": 0.42348988128319226,
+      "sharpe_ratio": 1.7657736242578526,
+      "asset_class": "individual",
+      "start_price": 16625.080078125,
+      "end_price": 42156.90234375,
+      "data_points": 364
+    },
+    "Gold": {
+      "total_return": 0.11756109492205048,
+      "volatility": 0.14942699790197014,
+      "sharpe_ratio": 0.5317579760631771,
+      "asset_class": "individual",
+      "start_price": 171.05999755859375,
+      "end_price": 191.1699981689453,
+      "data_points": 250
+    },
+    "REIT": {
+      "total_return": 0.11743462928337838,
+      "volatility": 0.21968030498384333,
+      "sharpe_ratio": 0.16187180307454951,
+      "asset_class": "individual",
+      "start_price": 73.84745788574219,
+      "end_price": 82.51970672607422,
+      "data_points": 250
+    },
+    "Equal_Weight_Portfolio": {
+      "total_return": 0.4912343484252451,
+      "volatility": 0.0,
+      "sharpe_ratio": 0.0,
+      "asset_class": "equal_weight_portfolio",
+      "components": 4
+    }
+  },
+  "differentiation_analysis": {
+    "return_spread": 0.10080350172553487,
+    "sharpe_spread": 0.6036242910282015,
+    "min_return": 0.0642365369666622,
+    "max_return": 0.16504003869219708
+  },
+  "realism_analysis": {}
+}

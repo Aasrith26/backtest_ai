@@ -1,0 +1,5 @@
+period,actual_return,expected_return,gap,bitcoin_alloc,equity_alloc,gold_alloc,reit_alloc,cumulative_actual,cumulative_expected
+Q1 2023,-4.13,4.02,-8.15,18.3,34.5,19.8,27.5,-4.13,4.02
+Q2 2023,3.27,4.27,-1.0,21.5,33.7,21.1,23.6,-0.99,8.46
+Q3 2023,-3.74,-0.79,-2.95,20.9,33.1,20.5,25.6,-4.7,7.6
+Q4 2023,21.58,15.81,5.78,23.3,34.3,19.6,22.8,15.87,24.61
