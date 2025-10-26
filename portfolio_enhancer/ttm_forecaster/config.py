@@ -12,7 +12,7 @@ import torch
 @dataclass
 class TTMConfig:
     """Configuration for TTM model and training - OPTIMIZED"""
-    context_length: int = 128  # 3 years (52*3) - MORE CONTEXT
+    context_length: int = 256
     forecast_length: int = 1
     n_assets: int = 4
     n_channels: int = 4
@@ -20,27 +20,28 @@ class TTMConfig:
     n_exog: int = 6
 
     # Larger, deeper network for better pattern recognition
-    hidden_dim: int = 256 # Increased from 256
+    hidden_dim: int = 448 # Increased from 256
     num_layers: int = 4  # Increased from 4
-    dropout: float = 0.1  # Increased from 0.1 (prevent overfitting)
+    dropout: float = 0.3  # Increased from 0.1 (prevent overfitting)
 
     # Financial Head Architecture
     financial_head_hidden_dims: List[int] = field(default_factory=lambda: [512, 256, 128])  # Deeper
     financial_head_dropout: float = 0.2  # Increased
     num_quantiles: int = 3
     num_regimes: int = 3
-    horizon: str = "W"
+    horizon: str = "D"
     # Asset names
     assets: List[str] = None
     exogenous_features: List[str] = None
 
-    use_pretrained_ttm: bool = False  # Set True to try loading TTM (experimental)
+    use_pretrained_ttm: bool = True # Set True to try loading TTM (experimental)
+    use_regime_prediction: bool = False
     ttm_model_path: str = "ibm-granite/granite-timeseries-ttm-r2"
     ttm_revision: str = "main"
     freeze_backbone: bool = False  # True = freeze TTM, train only head
 
 
-    data_path: str = "training_data_extended.csv"  # Updated to use your file
+    data_path: str = "training_data_daily.csv"  # Updated to use your file
     checkpoint_dir: str = "checkpoints/ttm"
     tensorboard_dir: str = "runs/ttm"
 
@@ -48,12 +49,12 @@ class TTMConfig:
     # DATA SPLITTING (MORE TRAINING DATA!)
     # ═══════════════════════════════════════════════════════════════
 
-    train_start: str = "2016-01-01"
-    train_end: str = "2023-06-30"  # CHANGED: Include H1 2023 (+6 months!)
-    val_start: str = "2023-07-01"  # CHANGED: Use H2 2023 for validation
+    train_start: str = "2014-10-22"
+    train_end: str = "2022-03-31"  # CHANGED: Include H1 2023 (+6 months!)
+    val_start: str = "2022-04-01"  # CHANGED: Use H2 2023 for validation
     val_end: str = "2023-12-31"
     test_start: str = "2024-01-01"
-    test_end: str = "2025-10-31"
+    test_end: str = "2025-10-08"
 
     # ═══════════════════════════════════════════════════════════════
     # TRAINING (OPTIMIZED HYPERPARAMETERS)
@@ -62,9 +63,9 @@ class TTMConfig:
     batch_size: int = 16  # Slightly larger (was 16)
     num_epochs: int = 100  # More epochs (was 100)
     learning_rate: float = 5e-5  # Lower for stability (was 1e-4)
-    weight_decay: float = 1e-5  # Stronger regularization (was 1e-5)
+    weight_decay: float = 5e-5  # Stronger regularization (was 1e-5)
     gradient_clip_val: float = 1.0
-    early_stopping_patience: int = 25  # More patience (was 15)
+    early_stopping_patience: int = 50  # More patience (was 15)
 
     # Learning rate schedule
     use_warmup: bool = True  # NEW: Warmup for better convergence
@@ -85,7 +86,7 @@ class TTMConfig:
     # ═══════════════════════════════════════════════════════════════
 
     # Data augmentation
-    use_augmentation: bool = False  # NEW: Set True to augment training data
+    use_augmentation: bool = True  # NEW: Set True to augment training data
     augmentation_prob: float = 0.3  # 30% of batches
     augmentation_noise_std: float = 0.01  # Small noise
 

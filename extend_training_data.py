@@ -1,7 +1,7 @@
-# extend_training_data.py
+# generate_daily_training_data.py
 """
-Extend training_data_2025.csv to include 2014 and 2015 data
-Fetches historical data using yfinance and replicates the same structure
+Generate daily training data from 2014-09-17 to 2025-10-10
+This creates a much denser dataset compared to weekly/monthly sampling
 """
 
 import pandas as pd
@@ -14,7 +14,7 @@ warnings.filterwarnings('ignore')
 
 # Asset ticker mapping
 TICKERS = {
-    'Equities': '^NSEI',  # NIFTY 50
+    'Equities': '^NSEI',
     'Gold': 'GLD',
     'REITs': 'VNQ',
     'Bitcoin': 'BTC-USD'
@@ -24,10 +24,10 @@ TICKERS = {
 MACRO_TICKERS = {
     'VIX': '^VIX',
     'VIX3M': '^VIX3M',
-    'TNX': '^TNX',  # 10-year Treasury
-    'TYX': '^TYX',  # 30-year Treasury
-    'FVX': '^FVX',  # 5-year Treasury
-    'DXY': 'DX-Y.NYB'  # Dollar Index
+    'TNX': '^TNX',
+    'TYX': '^TYX',
+    'FVX': '^FVX',
+    'DXY': 'DX-Y.NYB'
 }
 
 
@@ -40,9 +40,12 @@ def fetch_historical_data(ticker, start_date, end_date):
             print(f"    WARNING: No data for {ticker}")
             return pd.DataFrame()
 
-        # Handle multi-index columns from yfinance
+        # Handle multi-index columns
         if isinstance(data.columns, pd.MultiIndex):
             data.columns = data.columns.droplevel(1)
+
+        # Forward fill missing values (for weekends/holidays)
+        data = data.ffill()
 
         return data
     except Exception as e:
@@ -50,27 +53,23 @@ def fetch_historical_data(ticker, start_date, end_date):
         return pd.DataFrame()
 
 
-def calculate_returns(prices, horizon='W'):
-    """Calculate forward returns for given horizon"""
-    if horizon == 'W':
-        periods = 7  # 7 days for weekly
-    elif horizon == 'M':
-        periods = 30  # ~30 days for monthly
-    else:
-        periods = 7
-
-    returns = prices['Close'].pct_change(periods).shift(-periods)
-    return returns
+def calculate_forward_returns(prices, horizons=[1, 5, 10, 21]):
+    """
+    Calculate multiple forward return horizons
+    1 = 1-day, 5 = 1-week, 10 = 2-week, 21 = 1-month
+    """
+    returns_dict = {}
+    for h in horizons:
+        returns_dict[f'fwd_{h}d'] = prices['Close'].pct_change(h).shift(-h)
+    return returns_dict
 
 
 def calculate_regime(vix_data):
     """Calculate market regime based on VIX"""
     vix = vix_data['Close']
 
-    # Simple regime detection
     regime = []
     for v in vix:
-        # Convert to float if needed
         try:
             v_float = float(v) if not pd.isna(v) else np.nan
         except (ValueError, TypeError):
@@ -89,10 +88,7 @@ def calculate_regime(vix_data):
 
 
 def calculate_kpi_composite(asset_returns, vix, regime):
-    """
-    Generate synthetic KPI composite scores
-    Based on asset performance, volatility, and regime
-    """
+    """Generate synthetic KPI composite scores"""
     kpi = []
 
     for ret, v, reg in zip(asset_returns, vix, regime):
@@ -100,9 +96,8 @@ def calculate_kpi_composite(asset_returns, vix, regime):
             kpi.append(0.0)
             continue
 
-        # Simple heuristic: positive returns -> positive KPI, high VIX -> negative KPI
-        base_kpi = ret * 2  # Scale returns
-        vix_adjustment = (20 - v) / 100  # Lower VIX is better
+        base_kpi = ret * 2
+        vix_adjustment = (20 - v) / 100
 
         if reg == 'risk_on':
             kpi_val = base_kpi + vix_adjustment + 0.05
@@ -111,7 +106,6 @@ def calculate_kpi_composite(asset_returns, vix, regime):
         else:
             kpi_val = base_kpi + vix_adjustment
 
-        # Clip to reasonable range
         kpi_val = np.clip(kpi_val, -0.5, 0.5)
         kpi.append(kpi_val)
 
@@ -119,54 +113,77 @@ def calculate_kpi_composite(asset_returns, vix, regime):
 
 
 def safe_get_value(df, date, column='Close', default=np.nan):
-    """Safely get value from DataFrame, handling missing dates and data types"""
+    """Safely get value from DataFrame"""
     try:
         if date in df.index:
             val = df[column][date]
-            # Convert to float
             return float(val) if not pd.isna(val) else default
         return default
     except (KeyError, ValueError, TypeError):
         return default
 
 
-def generate_training_data(start_date='2014-01-01', end_date='2015-12-31'):
-    """Generate complete training dataset for specified date range"""
+def calculate_technical_indicators(prices, window_short=5, window_long=20):
+    """Calculate technical indicators"""
+    close = prices['Close']
 
-    print(f"\nGenerating training data from {start_date} to {end_date}")
-    print("=" * 60)
+    # Simple moving averages
+    sma_short = close.rolling(window_short).mean()
+    sma_long = close.rolling(window_long).mean()
 
-    # Step 1: Fetch all asset price data
-    print("\n[1/5] Fetching asset price data...")
+    # Momentum
+    momentum = close.pct_change(5)
+
+    # Volatility (rolling std)
+    volatility = close.pct_change().rolling(window_short).std()
+
+    return {
+        'sma_short': sma_short,
+        'sma_long': sma_long,
+        'momentum': momentum,
+        'volatility': volatility
+    }
+
+
+def generate_daily_training_data(start_date='2014-09-17', end_date='2025-10-10'):
+    """Generate complete daily training dataset"""
+
+    print(f"\nGenerating DAILY training data")
+    print(f"Period: {start_date} to {end_date}")
+    print("=" * 70)
+
+    # Fetch asset data
+    print("\n[1/4] Fetching asset price data...")
     asset_data = {}
     for asset_name, ticker in TICKERS.items():
         data = fetch_historical_data(ticker, start_date, end_date)
         if not data.empty:
             asset_data[asset_name] = data
+            print(f"    {asset_name}: {len(data)} days")
 
-    # Step 2: Fetch macro indicators
-    print("\n[2/5] Fetching macro indicators...")
+    # Fetch macro indicators
+    print("\n[2/4] Fetching macro indicators...")
     macro_data = {}
     for indicator, ticker in MACRO_TICKERS.items():
         data = fetch_historical_data(ticker, start_date, end_date)
         if not data.empty:
             macro_data[indicator] = data
+            print(f"    {indicator}: {len(data)} days")
 
-    # Step 3: Calculate regimes
-    print("\n[3/5] Calculating market regimes...")
+    # Calculate regimes
+    print("\n[3/4] Calculating market regimes...")
     if 'VIX' in macro_data:
         regime_series = calculate_regime(macro_data['VIX'])
     else:
-        print("  WARNING: No VIX data, defaulting to neutral regime")
-        # Create neutral regime for all dates
+        print("  WARNING: No VIX data, defaulting to neutral")
         all_dates = pd.date_range(start_date, end_date, freq='D')
         regime_series = pd.Series(['neutral'] * len(all_dates), index=all_dates)
 
-    # Step 4: Build dataset
-    print("\n[4/5] Building dataset structure...")
+    # Build dataset
+    print("\n[4/4] Building daily dataset...")
     all_rows = []
 
-    # Get common date range across all assets
+    # Get common trading dates
     all_dates = None
     for asset_name, data in asset_data.items():
         if all_dates is None:
@@ -175,101 +192,120 @@ def generate_training_data(start_date='2014-01-01', end_date='2015-12-31'):
             all_dates = all_dates.intersection(data.index)
 
     if all_dates is None or len(all_dates) == 0:
-        print("ERROR: No common dates found across assets")
+        print("ERROR: No common dates found")
         return pd.DataFrame()
 
-    print(f"  Processing {len(all_dates)} dates...")
+    print(f"  Processing {len(all_dates)} trading days...")
 
-    # Process weekly and monthly horizons
-    for horizon in ['W', 'M']:
-        print(f"  Processing {horizon} horizon...")
+    # Process each asset
+    for asset_name, asset_prices in asset_data.items():
+        print(f"  Processing {asset_name}...")
 
-        for asset_name, asset_prices in asset_data.items():
-            returns = calculate_returns(asset_prices, horizon)
+        # Calculate forward returns for multiple horizons
+        forward_returns = calculate_forward_returns(asset_prices, horizons=[1, 5, 10, 21])
 
-            for date in all_dates[::7 if horizon == 'W' else 30]:  # Sample weekly or monthly
-                if date not in returns.index:
+        # Calculate technical indicators
+        tech_indicators = calculate_technical_indicators(asset_prices)
+
+        # Process each date
+        for date_idx, date in enumerate(all_dates):
+            # Skip if not enough history (need at least 21 days)
+            if date_idx < 21:
+                continue
+
+            # Get forward returns
+            fwd_1d = safe_get_value(pd.DataFrame({'Close': forward_returns['fwd_1d']}), date)
+            fwd_5d = safe_get_value(pd.DataFrame({'Close': forward_returns['fwd_5d']}), date)
+            fwd_10d = safe_get_value(pd.DataFrame({'Close': forward_returns['fwd_10d']}), date)
+            fwd_21d = safe_get_value(pd.DataFrame({'Close': forward_returns['fwd_21d']}), date)
+
+            # Skip if no valid forward returns
+            if pd.isna(fwd_1d) and pd.isna(fwd_5d):
+                continue
+
+            # Get macro indicators
+            vix_val = safe_get_value(macro_data.get('VIX', pd.DataFrame()), date, default=18.0)
+            vix3m_val = safe_get_value(macro_data.get('VIX3M', pd.DataFrame()), date, default=19.0)
+            tnx_val = safe_get_value(macro_data.get('TNX', pd.DataFrame()), date, default=2.5)
+            tyx_val = safe_get_value(macro_data.get('TYX', pd.DataFrame()), date, default=3.0)
+            fvx_val = safe_get_value(macro_data.get('FVX', pd.DataFrame()), date, default=2.0)
+            dxy_val = safe_get_value(macro_data.get('DXY', pd.DataFrame()), date, default=95.0)
+
+            # Get regime
+            regime = regime_series[date] if date in regime_series.index else 'neutral'
+
+            # Calculate changes (1-day and 5-day)
+            vix_chg1 = 0.0
+            vix_chg5 = 0.0
+            tnx_chg1 = 0.0
+            tnx_chg5 = 0.0
+            dxy_chg1 = 0.0
+            dxy_chg5 = 0.0
+
+            if date_idx >= 1 and 'VIX' in macro_data:
+                prev_date = all_dates[date_idx - 1]
+                prev_vix = safe_get_value(macro_data['VIX'], prev_date)
+                if not np.isnan(prev_vix) and prev_vix > 0:
+                    vix_chg1 = (vix_val - prev_vix) / prev_vix
+
+            if date_idx >= 5 and 'VIX' in macro_data:
+                prev_date_5 = all_dates[date_idx - 5]
+                prev_vix_5 = safe_get_value(macro_data['VIX'], prev_date_5)
+                if not np.isnan(prev_vix_5) and prev_vix_5 > 0:
+                    vix_chg5 = (vix_val - prev_vix_5) / prev_vix_5
+
+            if date_idx >= 1 and 'TNX' in macro_data:
+                prev_date = all_dates[date_idx - 1]
+                prev_tnx = safe_get_value(macro_data['TNX'], prev_date)
+                if not np.isnan(prev_tnx):
+                    tnx_chg1 = tnx_val - prev_tnx
+
+            if date_idx >= 5 and 'TNX' in macro_data:
+                prev_date_5 = all_dates[date_idx - 5]
+                prev_tnx_5 = safe_get_value(macro_data['TNX'], prev_date_5)
+                if not np.isnan(prev_tnx_5):
+                    tnx_chg5 = tnx_val - prev_tnx_5
+
+            if date_idx >= 1 and 'DXY' in macro_data:
+                prev_date = all_dates[date_idx - 1]
+                prev_dxy = safe_get_value(macro_data['DXY'], prev_date)
+                if not np.isnan(prev_dxy) and prev_dxy > 0:
+                    dxy_chg1 = (dxy_val - prev_dxy) / prev_dxy
+
+            if date_idx >= 5 and 'DXY' in macro_data:
+                prev_date_5 = all_dates[date_idx - 5]
+                prev_dxy_5 = safe_get_value(macro_data['DXY'], prev_date_5)
+                if not np.isnan(prev_dxy_5) and prev_dxy_5 > 0:
+                    dxy_chg5 = (dxy_val - prev_dxy_5) / prev_dxy_5
+
+            # Derived metrics
+            vix_ts_ratio = vix3m_val / vix_val if vix_val > 0 else 1.0
+            yc_slope = tyx_val - tnx_val
+
+            # KPI composite (use 1-day return for daily KPI)
+            kpi_composite = calculate_kpi_composite([fwd_1d], [vix_val], [regime])[0]
+
+            # Get technical indicators
+            sma_short = safe_get_value(pd.DataFrame({'Close': tech_indicators['sma_short']}), date, default=0.0)
+            sma_long = safe_get_value(pd.DataFrame({'Close': tech_indicators['sma_long']}), date, default=0.0)
+            momentum = safe_get_value(pd.DataFrame({'Close': tech_indicators['momentum']}), date, default=0.0)
+            volatility = safe_get_value(pd.DataFrame({'Close': tech_indicators['volatility']}), date, default=0.0)
+
+            # Create rows for each horizon
+            for horizon, fwd_ret in [('1d', fwd_1d), ('5d', fwd_5d), ('10d', fwd_10d), ('21d', fwd_21d)]:
+                if pd.isna(fwd_ret):
                     continue
 
-                target_ret = returns[date]
-                if pd.isna(target_ret):
-                    continue
+                # Calculate period end
+                days_ahead = int(horizon.replace('d', ''))
+                period_end = date + timedelta(days=days_ahead)
 
-                # Calculate period end date
-                if horizon == 'W':
-                    period_end = date + timedelta(days=7)
-                else:
-                    period_end = date + timedelta(days=30)
-
-                # Get macro values for this date - use safe_get_value
-                vix_val = safe_get_value(macro_data.get('VIX', pd.DataFrame()), date, default=18.0)
-                vix3m_val = safe_get_value(macro_data.get('VIX3M', pd.DataFrame()), date, default=19.0)
-                tnx_val = safe_get_value(macro_data.get('TNX', pd.DataFrame()), date, default=2.5)
-                tyx_val = safe_get_value(macro_data.get('TYX', pd.DataFrame()), date, default=3.0)
-                fvx_val = safe_get_value(macro_data.get('FVX', pd.DataFrame()), date, default=2.0)
-                dxy_val = safe_get_value(macro_data.get('DXY', pd.DataFrame()), date, default=95.0)
-
-                # Get regime
-                regime = regime_series[date] if date in regime_series.index else 'neutral'
-
-                # Calculate changes (use previous date approximation)
-                vix_chg1 = 0.0
-                vix_chg5 = 0.0
-                tnx_chg1 = 0.0
-                tnx_chg5 = 0.0
-                dxy_chg1 = 0.0
-                dxy_chg5 = 0.0
-
-                if 'VIX' in macro_data and not macro_data['VIX'].empty:
-                    prev_dates = macro_data['VIX'].index[macro_data['VIX'].index < date]
-                    if len(prev_dates) >= 1:
-                        prev_vix = safe_get_value(macro_data['VIX'], prev_dates[-1])
-                        if not np.isnan(prev_vix) and prev_vix > 0:
-                            vix_chg1 = (vix_val - prev_vix) / prev_vix
-                    if len(prev_dates) >= 5:
-                        prev_vix_5 = safe_get_value(macro_data['VIX'], prev_dates[-5])
-                        if not np.isnan(prev_vix_5) and prev_vix_5 > 0:
-                            vix_chg5 = (vix_val - prev_vix_5) / prev_vix_5
-
-                # Similar for TNX and DXY
-                if 'TNX' in macro_data and not macro_data['TNX'].empty:
-                    prev_dates_tnx = macro_data['TNX'].index[macro_data['TNX'].index < date]
-                    if len(prev_dates_tnx) >= 1:
-                        prev_tnx = safe_get_value(macro_data['TNX'], prev_dates_tnx[-1])
-                        if not np.isnan(prev_tnx):
-                            tnx_chg1 = tnx_val - prev_tnx
-                    if len(prev_dates_tnx) >= 5:
-                        prev_tnx_5 = safe_get_value(macro_data['TNX'], prev_dates_tnx[-5])
-                        if not np.isnan(prev_tnx_5):
-                            tnx_chg5 = tnx_val - prev_tnx_5
-
-                if 'DXY' in macro_data and not macro_data['DXY'].empty:
-                    prev_dates_dxy = macro_data['DXY'].index[macro_data['DXY'].index < date]
-                    if len(prev_dates_dxy) >= 1:
-                        prev_dxy = safe_get_value(macro_data['DXY'], prev_dates_dxy[-1])
-                        if not np.isnan(prev_dxy) and prev_dxy > 0:
-                            dxy_chg1 = (dxy_val - prev_dxy) / prev_dxy
-                    if len(prev_dates_dxy) >= 5:
-                        prev_dxy_5 = safe_get_value(macro_data['DXY'], prev_dates_dxy[-5])
-                        if not np.isnan(prev_dxy_5) and prev_dxy_5 > 0:
-                            dxy_chg5 = (dxy_val - prev_dxy_5) / prev_dxy_5
-
-                # Calculate derived metrics
-                vix_ts_ratio = vix3m_val / vix_val if vix_val > 0 else 1.0
-                yc_slope = tyx_val - tnx_val
-
-                # Generate KPI composite
-                kpi_composite = calculate_kpi_composite(
-                    [target_ret], [vix_val], [regime]
-                )[0]
-
-                # Create row
                 row = {
-                    'date_decision': date.strftime('%d-%m-%Y'),
-                    'date_period_end': period_end.strftime('%d-%m-%Y'),
+                    'date_decision': date.strftime('%Y-%m-%d'),
+                    'date_period_end': period_end.strftime('%Y-%m-%d'),
                     'horizon': horizon,
                     'asset': asset_name,
-                    'target_fwd_ret': float(target_ret),
+                    'target_fwd_ret': float(fwd_ret),
                     'regime': regime,
                     'kpi_composite': float(kpi_composite),
                     'VIX3M': float(vix3m_val),
@@ -285,114 +321,68 @@ def generate_training_data(start_date='2014-01-01', end_date='2015-12-31'):
                     'yc_slope': float(yc_slope),
                     'VIX_chg5': float(vix_chg5),
                     'DXY_chg5': float(dxy_chg5),
-                    'TNX_chg5': float(tnx_chg5)
+                    'TNX_chg5': float(tnx_chg5),
+                    'sma_short': float(sma_short),
+                    'sma_long': float(sma_long),
+                    'momentum': float(momentum),
+                    'volatility': float(volatility)
                 }
 
                 all_rows.append(row)
 
     # Create DataFrame
-    print("\n[5/5] Creating DataFrame...")
-    df_new = pd.DataFrame(all_rows)
+    print("\n  Creating DataFrame...")
+    df = pd.DataFrame(all_rows)
 
-    if df_new.empty:
+    if df.empty:
         print("ERROR: No data generated")
-        return df_new
+        return df
 
     # Sort by date and asset
-    df_new = df_new.sort_values(['date_decision', 'asset']).reset_index(drop=True)
+    df = df.sort_values(['date_decision', 'asset', 'horizon']).reset_index(drop=True)
 
-    print(f"\nGenerated {len(df_new)} rows")
-    print(f"Date range: {df_new['date_decision'].min()} to {df_new['date_decision'].max()}")
-    print(f"Assets: {df_new['asset'].unique()}")
-    print(f"Horizons: {df_new['horizon'].unique()}")
+    print(f"\n{'=' * 70}")
+    print(f"DAILY DATASET COMPLETE")
+    print(f"{'=' * 70}")
+    print(f"Total rows: {len(df):,}")
+    print(f"Date range: {df['date_decision'].min()} to {df['date_decision'].max()}")
+    print(f"Assets: {df['asset'].unique()}")
+    print(f"Horizons: {df['horizon'].unique()}")
+    print(f"\nRows per asset:")
+    for asset in df['asset'].unique():
+        count = len(df[df['asset'] == asset])
+        print(f"  {asset}: {count:,}")
 
-    return df_new
-
-
-def merge_with_existing(new_data_path, existing_path='training_data_2025.csv',
-                        output_path='training_data_extended.csv'):
-    """Merge new historical data with existing dataset"""
-
-    print(f"\nMerging datasets...")
-    print("=" * 60)
-
-    # Load both datasets
-    df_existing = pd.read_csv(existing_path)
-    df_new = pd.read_csv(new_data_path)
-
-    print(
-        f"Existing data: {len(df_existing)} rows ({df_existing['date_decision'].min()} to {df_existing['date_decision'].max()})")
-    print(f"New data: {len(df_new)} rows ({df_new['date_decision'].min()} to {df_new['date_decision'].max()})")
-
-    # Combine
-    df_combined = pd.concat([df_new, df_existing], ignore_index=True)
-
-    # Remove duplicates (keep existing data if conflict)
-    df_combined = df_combined.drop_duplicates(subset=['date_decision', 'asset', 'horizon'], keep='last')
-
-    # Sort by date
-    df_combined['date_sort'] = pd.to_datetime(df_combined['date_decision'], format='%d-%m-%Y')
-    df_combined = df_combined.sort_values(['date_sort', 'asset', 'horizon']).reset_index(drop=True)
-    df_combined = df_combined.drop('date_sort', axis=1)
-
-    # Save
-    df_combined.to_csv(output_path, index=False)
-
-    print(f"\nMerged dataset saved: {output_path}")
-    print(f"Total rows: {len(df_combined)}")
-    print(f"Date range: {df_combined['date_decision'].min()} to {df_combined['date_decision'].max()}")
-    print(f"Years covered: {sorted(df_combined['date_decision'].str[:4].unique())}")
+    return df
 
 
 def main():
     """Main execution"""
 
-    print("\n" + "=" * 60)
-    print("TRAINING DATA EXTENSION SCRIPT")
-    print("Extending dataset back to 2014-2015")
-    print("=" * 60)
+    print("\n" + "=" * 70)
+    print("DAILY TRAINING DATA GENERATOR")
+    print("Period: 2014-09-17 to 2025-10-10")
+    print("=" * 70)
 
-    # Generate 2014 data
-    print("\n\nGENERATING 2014 DATA")
-    print("=" * 60)
-    df_2014 = generate_training_data('2014-01-01', '2014-12-31')
-    if not df_2014.empty:
-        df_2014.to_csv('training_data_2014.csv', index=False)
-        print(f"\nSaved: training_data_2014.csv ({len(df_2014)} rows)")
+    # Generate daily data
+    df_daily = generate_daily_training_data('2014-09-17', '2025-10-10')
 
-    # Generate 2015 data
-    print("\n\nGENERATING 2015 DATA")
-    print("=" * 60)
-    df_2015 = generate_training_data('2015-01-01', '2015-12-31')
-    if not df_2015.empty:
-        df_2015.to_csv('training_data_2015.csv', index=False)
-        print(f"\nSaved: training_data_2015.csv ({len(df_2015)} rows)")
+    if not df_daily.empty:
+        output_file = 'training_data_daily.csv'
+        df_daily.to_csv(output_file, index=False)
 
-    # Merge with existing data
-    if not df_2014.empty and not df_2015.empty:
-        print("\n\nMERGING ALL DATA")
-        print("=" * 60)
-
-        # Combine 2014 + 2015 first
-        df_new_combined = pd.concat([df_2014, df_2015], ignore_index=True)
-        df_new_combined.to_csv('training_data_2014_2015.csv', index=False)
-
-        # Merge with existing
-        merge_with_existing(
-            'training_data_2014_2015.csv',
-            'training_data_2025.csv',
-            'training_data_extended.csv'
-        )
-
-    print("\n\n" + "=" * 60)
-    print("EXTENSION COMPLETE!")
-    print("=" * 60)
-    print("\nGenerated files:")
-    print("  - training_data_2014.csv")
-    print("  - training_data_2015.csv")
-    print("  - training_data_2014_2015.csv")
-    print("  - training_data_extended.csv (FINAL - 2014-2024)")
-    print("\nUse 'training_data_extended.csv' for your model training.")
+        print(f"\n{'=' * 70}")
+        print(f"SUCCESS!")
+        print(f"{'=' * 70}")
+        print(f"Saved: {output_file}")
+        print(f"Total samples: {len(df_daily):,}")
+        print(f"\nExpected improvement over weekly/monthly:")
+        print(f"  - Weekly data: ~628 samples/asset")
+        print(f"  - Daily data: ~{len(df_daily) // 4:,} samples/asset")
+        print(f"  - Improvement: ~{(len(df_daily) // 4) // 628}x more training data!")
+        print(f"\nUse '{output_file}' for TTM/N-BEATS training.")
+    else:
+        print("\nERROR: Failed to generate data")
 
 
 if __name__ == "__main__":

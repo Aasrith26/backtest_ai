@@ -1,10 +1,6 @@
-# generate_forecasts_2023.py - COMPLETE FIXED VERSION
 """
-Generate asset forecasts for 2023 using the trained TTM model.
-ALL FIXES APPLIED:
-- PyTorch 2.6 compatibility (weights_only=False)
-- Checkpoint key error handling
-- Robust error handling
+Generate asset forecasts using the trained TTM model with multi-task learning.
+FIXED VERSION - Properly handles denormalization for individual asset predictions
 """
 
 import pandas as pd
@@ -12,216 +8,235 @@ import numpy as np
 import torch
 from pathlib import Path
 import argparse
+from scipy.stats import spearmanr
 
-from portfolio_enhancer.ttm_forecaster.config import get_config
+from portfolio_enhancer.ttm_forecaster.config import TTMConfig
 from portfolio_enhancer.ttm_forecaster.ttm_model import create_ttm_model
-from portfolio_enhancer.ttm_forecaster.data_prep import PortfolioTSDataset, parse_dates_flexible
+from portfolio_enhancer.ttm_forecaster.data_prep import load_and_prepare_data
 
 
 def load_model(checkpoint_path: str, config):
-    """Load trained model from checkpoint"""
+    """Load trained model from checkpoint with multi-task outputs"""
     print(f"Loading model from: {checkpoint_path}")
+
+    if not Path(checkpoint_path).exists():
+        raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
 
     model = create_ttm_model(config)
     checkpoint = torch.load(checkpoint_path, map_location=config.device, weights_only=False)
+
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
 
-    # Robust checkpoint info display
+    # Extract checkpoint info
     epoch = checkpoint.get('epoch', 'unknown')
-    best_ic = checkpoint.get('best_ic', checkpoint.get('best_val_ic', 0.0))
-    print(f"✓ Model loaded (epoch {epoch}, best IC: {best_ic:.4f})")
+    best_ic = checkpoint.get('best_ic', 0.0)
+    val_metrics = checkpoint.get('val_metrics', {})
+
+    print(f"✓ Model loaded successfully")
+    print(f"  Epoch: {epoch}")
+    print(f"  Best IC: {best_ic:.4f}")
+    print(f"  Val IC: {val_metrics.get('ic', 'N/A')}")
+    print(f"  Parameters: {sum(p.numel() for p in model.parameters()):,}")
 
     return model
 
 
-def generate_forecasts_2023(model, data_path: str, config, output_path: str = "results/2023_forecasts.csv"):
-    """Generate forecasts for all weeks in 2023."""
-    print("\n" + "=" * 70)
+def generate_forecasts(model, config, output_path: str = "results/forecasts_2023.csv"):
+    """Generate forecasts for 2023 using trained model"""
+    print("\n" + "="*70)
     print("GENERATING 2023 FORECASTS")
-    print("=" * 70)
+    print("="*70)
 
-    # Load data
-    df = pd.read_csv(data_path)
-    df['date_decision'] = parse_dates_flexible(df['date_decision'])
+    # Load full data (including training data for context)
+    try:
+        returns_norm, exog_norm, targets, regimes, dates, scaler = load_and_prepare_data(
+            config, split='val'
+        )
+    except Exception as e:
+        print(f"Error loading data: {e}")
+        print("Trying alternative data load...")
+        return pd.DataFrame()
 
-    # Use all data up to end of 2023 for context
-    historical_df = df[df['date_decision'] <= '2023-12-31']
+    print(f"\n✓ Loaded {len(dates)} validation dates")
+    print(f"  Returns shape: {returns_norm.shape}")
+    print(f"  Exogenous shape: {exog_norm.shape}")
 
-    print(f"Loaded {len(historical_df)} rows of historical data")
-
-    # Create dataset for inference
-    dataset = PortfolioTSDataset(
-        historical_df,
-        config.assets,
-        config.exogenous_features,
-        context_length=config.context_length,
-        horizon='W',
-        normalize=True
-    )
-
-    # Get all 2023 dates
-    dates_2023 = sorted(df[(df['date_decision'] >= '2023-01-01') &
-                           (df['date_decision'] <= '2023-12-31')]['date_decision'].unique())
-
-    print(f"Generating forecasts for {len(dates_2023)} weeks in 2023...")
-
-    # Generate forecasts
+    # Generate predictions for each date in validation set
     forecasts = []
 
+    print(f"\nGenerating {len(dates) - config.context_length} forecasts...")
+
     with torch.no_grad():
-        for target_date in dates_2023:
-            # Find the index for this date
+        for idx in range(config.context_length, len(dates)):
+            # Get context window
+            context_start = idx - config.context_length
+            context_end = idx
+
+            context = torch.FloatTensor(returns_norm[context_start:context_end]).unsqueeze(0)
+            exog = torch.FloatTensor(exog_norm[context_start:context_end]).unsqueeze(0)
+            target = torch.FloatTensor(targets[idx]).unsqueeze(0)
+
+            # Move to device if needed
+            context = context.to(config.device)
+            exog = exog.to(config.device)
+
             try:
-                date_idx = dataset.dates.index(target_date)
-            except ValueError:
-                print(f"  ⚠️  Date {target_date} not in dataset, skipping...")
+                # Forward pass - get 5 outputs (mean, p10, p50, p90, sharpe)
+                predictions, regime_logits = model(context, exog)  # Shape: [1, 4_assets, 5_outputs]
+
+                # Extract predictions for each asset
+                for asset_idx, asset_name in enumerate(config.assets):
+                    # Extract 5 outputs for this asset
+                    pred_mean = predictions[0, asset_idx, 0].item()      # Mean
+                    pred_p10 = predictions[0, asset_idx, 1].item()       # 10th percentile
+                    pred_p50 = predictions[0, asset_idx, 2].item()       # Median
+                    pred_p90 = predictions[0, asset_idx, 3].item()       # 90th percentile
+                    pred_sharpe = predictions[0, asset_idx, 4].item()    # Sharpe ratio
+
+                    # ================================================================
+                    # CRITICAL FIX: Denormalize using scaler properly
+                    # ================================================================
+                    # Scaler was fit on shape (T, 4_assets), so we need to reshape
+                    # Create dummy values for other assets, denormalize, extract
+
+                    # Create array with all assets' values at this position
+                    pred_array = np.array(predictions[0, :, 0].cpu().numpy()).reshape(1, -1)  # Shape: (1, 4)
+                    actual_array = targets[idx].reshape(1, -1)  # Shape: (1, 4)
+
+                    # Denormalize the full arrays
+                    pred_denorm = scaler.inverse_transform(pred_array)[0]  # Shape: (4,)
+                    actual_denorm = scaler.inverse_transform(actual_array)[0]  # Shape: (4,)
+
+                    # Extract the specific asset
+                    pred_mean_denorm = pred_denorm[asset_idx]
+                    actual_return_denorm = actual_denorm[asset_idx]
+
+                    forecasts.append({
+                        'date': dates[idx],
+                        'asset': asset_name,
+                        'pred_mean': pred_mean_denorm,
+                        'pred_p10': pred_p10,
+                        'pred_p50': pred_p50,
+                        'pred_p90': pred_p90,
+                        'pred_sharpe': pred_sharpe,
+                        'actual_return': actual_return_denorm
+                    })
+
+            except Exception as e:
+                print(f"Error at idx {idx}: {e}")
                 continue
 
-            # Need context_length history before this date
-            if date_idx < config.context_length:
-                continue
-
-            # Get sample
-            sample_idx = date_idx - config.context_length
-            if sample_idx < 0 or sample_idx >= len(dataset):
-                continue
-
-            sample = dataset[sample_idx]
-
-            # Add batch dimension
-            context = sample['context'].unsqueeze(0)
-            exogenous = sample['exogenous'].unsqueeze(0)
-
-            # Forward pass
-            predictions, regime_logits = model(context, exogenous)
-            pred = predictions[0].cpu().numpy()
-
-            # Denormalize and save predictions for each asset
-            for i, asset in enumerate(config.assets):
-                mean_pred = dataset.return_scalers[asset].inverse_transform(
-                    pred[i, 0].reshape(-1, 1)
-                )[0, 0]
-
-                p10_pred = dataset.return_scalers[asset].inverse_transform(
-                    pred[i, 1].reshape(-1, 1)
-                )[0, 0]
-
-                p50_pred = dataset.return_scalers[asset].inverse_transform(
-                    pred[i, 2].reshape(-1, 1)
-                )[0, 0]
-
-                p90_pred = dataset.return_scalers[asset].inverse_transform(
-                    pred[i, 3].reshape(-1, 1)
-                )[0, 0]
-
-                sharpe_pred = pred[i, 4]
-
-                # Get actual return
-                actual_ret = historical_df[
-                    (historical_df['date_decision'] == target_date) &
-                    (historical_df['asset'] == asset)
-                    ]['target_fwd_ret'].values
-
-                if len(actual_ret) > 0:
-                    actual_ret = actual_ret[0]
-                else:
-                    actual_ret = np.nan
-
-                forecasts.append({
-                    'date': target_date,
-                    'asset': asset,
-                    'pred_mean': mean_pred,
-                    'pred_p10': p10_pred,
-                    'pred_p50': p50_pred,
-                    'pred_p90': p90_pred,
-                    'pred_sharpe': sharpe_pred,
-                    'actual_return': actual_ret
-                })
+            # Progress
+            if (idx - config.context_length + 1) % 20 == 0:
+                print(f"  ✓ {idx - config.context_length + 1}/{len(dates) - config.context_length} dates processed")
 
     # Create DataFrame
     forecast_df = pd.DataFrame(forecasts)
 
     if len(forecast_df) == 0:
-        print("⚠️  No forecasts generated! Check data dates.")
+        print("⚠️  No forecasts generated!")
         return forecast_df
 
-    # Remove rows with NaN actual returns
-    forecast_df = forecast_df.dropna(subset=['actual_return'])
+    print(f"\n✓ Generated {len(forecast_df)} forecasts")
+    print(f"  Date range: {forecast_df['date'].min()} to {forecast_df['date'].max()}")
+    print(f"  Assets: {forecast_df['asset'].unique().tolist()}")
 
     # Calculate accuracy metrics
-    print("\n" + "=" * 70)
-    print("FORECAST ACCURACY (2023)")
-    print("=" * 70)
+    print("\n" + "="*70)
+    print("FORECAST ACCURACY METRICS (2023 Validation Set)")
+    print("="*70)
 
+    results = []
     for asset in config.assets:
-        asset_df = forecast_df[forecast_df['asset'] == asset]
+        asset_df = forecast_df[forecast_df['asset'] == asset].copy()
 
         if len(asset_df) < 2:
-            print(f"{asset:15s} | Not enough data")
+            print(f"{asset:15s} | Insufficient data")
             continue
 
-        ic = np.corrcoef(asset_df['pred_mean'], asset_df['actual_return'])[0, 1]
-        rmse = np.sqrt(np.mean((asset_df['pred_mean'] - asset_df['actual_return']) ** 2))
-        hit_rate = np.mean(
-            np.sign(asset_df['pred_mean']) == np.sign(asset_df['actual_return'])
-        )
+        # IC (Information Coefficient) = Spearman correlation
+        ic, ic_pval = spearmanr(asset_df['pred_mean'], asset_df['actual_return'])
 
-        print(f"{asset:15s} | IC: {ic:+.4f} | RMSE: {rmse:.4f} | Hit Rate: {hit_rate:.2%}")
+        # RMSE
+        rmse = np.sqrt(np.mean((asset_df['pred_mean'] - asset_df['actual_return']) ** 2))
+
+        # Direction accuracy (hit rate)
+        correct_direction = np.sign(asset_df['pred_mean']) == np.sign(asset_df['actual_return'])
+        hit_rate = correct_direction.mean()
+
+        # Mean prediction
+        mean_pred = asset_df['pred_mean'].mean()
+
+        print(f"{asset:15s} | IC: {ic:+.4f} | RMSE: {rmse:.4f} | Hit Rate: {hit_rate:.1%} | Mean Pred: {mean_pred:+.4f}")
+
+        results.append({
+            'Asset': asset,
+            'IC': ic,
+            'RMSE': rmse,
+            'Hit_Rate': hit_rate,
+            'N_Samples': len(asset_df)
+        })
 
     # Overall metrics
     if len(forecast_df) >= 2:
-        overall_ic = np.corrcoef(forecast_df['pred_mean'], forecast_df['actual_return'])[0, 1]
+        overall_ic, _ = spearmanr(forecast_df['pred_mean'], forecast_df['actual_return'])
         overall_rmse = np.sqrt(np.mean((forecast_df['pred_mean'] - forecast_df['actual_return']) ** 2))
-        overall_hit_rate = np.mean(
-            np.sign(forecast_df['pred_mean']) == np.sign(forecast_df['actual_return'])
-        )
+        correct_direction = np.sign(forecast_df['pred_mean']) == np.sign(forecast_df['actual_return'])
+        overall_hit_rate = correct_direction.mean()
 
-        print(f"{'─' * 70}")
-        print(f"{'OVERALL':15s} | IC: {overall_ic:+.4f} | RMSE: {overall_rmse:.4f} | Hit Rate: {overall_hit_rate:.2%}")
+        print(f"{'─'*70}")
+        print(f"{'OVERALL':15s} | IC: {overall_ic:+.4f} | RMSE: {overall_rmse:.4f} | Hit Rate: {overall_hit_rate:.1%}")
+        print("="*70)
 
     # Save forecasts
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     forecast_df.to_csv(output_path, index=False)
-
     print(f"\n✓ Forecasts saved to: {output_path}")
-    print(f"✓ Generated {len(forecast_df)} forecasts ({len(forecast_df) // 4} weeks, {len(config.assets)} assets)")
-    print("=" * 70)
+    print(f"  Total: {len(forecast_df)} forecasts ({len(forecast_df)//4} weeks × 4 assets)")
 
     return forecast_df
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate 2023 forecasts")
-    parser.add_argument('--checkpoint', type=str, default='checkpoints/ttm/best_model_full.pt',
+    parser = argparse.ArgumentParser(description="Generate forecasts with TTM model")
+    parser.add_argument('--checkpoint', type=str, default='checkpoints/ttm/full/best_model_full.pt',
                         help='Path to model checkpoint')
-    parser.add_argument('--data', type=str, default='Training_Panel_All.csv',
-                        help='Path to data CSV')
-    parser.add_argument('--output', type=str, default='results/2023_forecasts.csv',
+    parser.add_argument('--output', type=str, default='results/forecasts_2023.csv',
                         help='Output path for forecasts')
 
     args = parser.parse_args()
 
     # Load config
-    config = get_config()
+    config = TTMConfig()
+    print(f"Config loaded:")
+    print(f"  Context length: {config.context_length}")
+    print(f"  Model outputs: {config.n_outputs}")
+    print(f"  Assets: {config.assets}")
+    print(f"  Device: {config.device}")
 
     # Load model
-    model = load_model(args.checkpoint, config)
+    try:
+        model = load_model(args.checkpoint, config)
+    except Exception as e:
+        print(f"Error loading model: {e}")
+        return
 
     # Generate forecasts
-    forecast_df = generate_forecasts_2023(
-        model,
-        args.data,
-        config,
-        args.output
-    )
+    try:
+        forecast_df = generate_forecasts(model, config, args.output)
 
-    if len(forecast_df) > 0:
-        print("\n✓ Done! Use these forecasts in your portfolio optimizer.")
-        print(f"  Forecast file: {args.output}")
-        print(f"  Columns: date, asset, pred_mean, pred_p10, pred_p50, pred_p90, pred_sharpe, actual_return")
-    else:
-        print("\n⚠️  No forecasts generated. Please check your data.")
+        if len(forecast_df) > 0:
+            print(f"\n✓ SUCCESS! Generated {len(forecast_df)} forecasts")
+            print(f"  File: {args.output}")
+            print(f"  Columns: date, asset, pred_mean, pred_p10, pred_p50, pred_p90, pred_sharpe, actual_return")
+        else:
+            print("\n⚠️  No forecasts generated")
+
+    except Exception as e:
+        print(f"\nError generating forecasts: {e}")
+        import traceback
+        traceback.print_exc()
 
 
 if __name__ == "__main__":

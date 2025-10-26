@@ -204,7 +204,7 @@ def plot_accuracy_bars(forecast_df, output_path: str = "results/charts/accuracy_
 
 def main():
     parser = argparse.ArgumentParser(description="Visualize forecast vs actual")
-    parser.add_argument('--forecasts', type=str, default='results/2023_forecasts.csv',
+    parser.add_argument('--forecasts', type=str, default='results/forecasts_2023.csv',
                         help='Path to forecasts CSV')
     parser.add_argument('--output-dir', type=str, default='results/charts',
                         help='Output directory for charts')

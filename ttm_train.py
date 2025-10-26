@@ -1,6 +1,6 @@
 """
 Training script for TTM-based portfolio forecasting model.
-FIXED VERSION - Includes proper checkpoint saving and NaN detection.
+MULTI-TASK LOSS VERSION - Trains on all 5 outputs (mean, p10, p50, p90, sharpe)
 """
 
 import torch
@@ -15,18 +15,16 @@ from dataclasses import asdict
 
 from portfolio_enhancer.ttm_forecaster.config import TTMConfig
 from portfolio_enhancer.ttm_forecaster.data_prep import create_dataloaders
-from portfolio_enhancer.ttm_forecaster.ttm_model import TTMFinancialModel
+from portfolio_enhancer.ttm_forecaster.ttm_model import create_ttm_model
 
 
 def calculate_ic(predictions: np.ndarray, targets: np.ndarray) -> float:
     """Calculate Information Coefficient (Spearman correlation)."""
     from scipy.stats import spearmanr
 
-    # Flatten arrays
     pred_flat = predictions.flatten()
     targ_flat = targets.flatten()
 
-    # Remove NaN
     valid_mask = ~(np.isnan(pred_flat) | np.isnan(targ_flat))
     pred_valid = pred_flat[valid_mask]
     targ_valid = targ_flat[valid_mask]
@@ -54,9 +52,9 @@ def calculate_rmse(predictions: np.ndarray, targets: np.ndarray) -> float:
 
 
 class TTMTrainer:
-    """Trainer class for TTM model."""
+    """Trainer class for TTM model with multi-task loss."""
 
-    def __init__(self, config: TTMConfig, model: TTMFinancialModel, mode: str = 'full'):
+    def __init__(self, config: TTMConfig, model, mode: str = 'full'):
         self.config = config
         self.model = model
         self.mode = mode
@@ -95,7 +93,78 @@ class TTMTrainer:
 
         print(f"\n{'='*70}")
         print(f"TTM Trainer initialized in {mode.upper()} mode")
+        print(f"Loss: Multi-task (mean + quantiles + sharpe)")
         print(f"{'='*70}")
+
+    def compute_multi_task_loss(self, predictions, target):
+        """
+        Compute multi-task loss using all 5 outputs.
+
+        predictions shape: [batch, assets, 5]
+        - Index 0: Mean prediction
+        - Index 1: p10 (10th percentile)
+        - Index 2: p50 (median)
+        - Index 3: p90 (90th percentile)
+        - Index 4: Sharpe ratio
+
+        target shape: [batch, assets]
+        """
+
+        # ================================================================
+        # MAIN LOSS: Mean prediction vs actual returns
+        # ================================================================
+        loss_mean = self.mse_loss(predictions[..., 0], target)
+
+        # ================================================================
+        # AUXILIARY LOSS 1: Quantiles (p10, p90) as uncertainty bounds
+        # ================================================================
+        # p10 should be lower than actual (95% confidence: actual > p10)
+        # p90 should be higher than actual (95% confidence: actual < p90)
+
+        # Target for p10: actual - 0.5*std (conservative lower bound)
+        target_p10 = target * 0.85  # Lower bound (15% below)
+        loss_p10 = self.mse_loss(predictions[..., 1], target_p10)
+
+        # Target for p90: actual + 0.5*std (conservative upper bound)
+        target_p90 = target * 1.15  # Upper bound (15% above)
+        loss_p90 = self.mse_loss(predictions[..., 3], target_p90)
+
+        # ================================================================
+        # AUXILIARY LOSS 2: p50 (median) should be close to mean
+        # ================================================================
+        # Median should be similar to mean for symmetric distributions
+        loss_p50 = self.mse_loss(predictions[..., 2], predictions[..., 0])
+
+        # ================================================================
+        # AUXILIARY LOSS 3: Sharpe ratio prediction
+        # ================================================================
+        # Target Sharpe: calculate from rolling window
+        # For now, use simple target based on return magnitude
+        # Positive returns should have positive sharpe, vice versa
+        target_sharpe = torch.sign(target) * 0.5  # Sharpe between -0.5 and +0.5
+        loss_sharpe = self.mse_loss(predictions[..., 4], target_sharpe)
+
+        # ================================================================
+        # COMBINED LOSS with weights
+        # ================================================================
+        # Main objective: predict mean correctly
+        # Secondary: quantify uncertainty and predict sharpe
+
+        total_loss = (
+            1.0 * loss_mean +        # Main: Mean prediction (highest weight)
+            0.3 * loss_p10 +         # Auxiliary: Lower quantile
+            0.3 * loss_p90 +         # Auxiliary: Upper quantile
+            0.2 * loss_p50 +         # Auxiliary: Median consistency
+            0.2 * loss_sharpe        # Auxiliary: Sharpe prediction
+        )
+
+        return total_loss, {
+            'loss_mean': loss_mean.item(),
+            'loss_p10': loss_p10.item(),
+            'loss_p90': loss_p90.item(),
+            'loss_p50': loss_p50.item(),
+            'loss_sharpe': loss_sharpe.item(),
+        }
 
     def train_epoch(self, train_loader):
         """Train for one epoch."""
@@ -103,6 +172,7 @@ class TTMTrainer:
         total_loss = 0.0
         num_batches = 0
         nan_batches = 0
+        loss_components = {'loss_mean': 0, 'loss_p10': 0, 'loss_p90': 0, 'loss_p50': 0, 'loss_sharpe': 0}
 
         pbar = tqdm(train_loader, desc=f"Epoch {self.current_epoch}/{self.config.num_epochs}")
 
@@ -112,50 +182,32 @@ class TTMTrainer:
             target = batch['target'].to(self.device)
             regime = batch['regime'].to(self.device)
 
-            # ================================================================
-            # CRITICAL FIX: NaN DETECTION
-            # ================================================================
             # Check for NaN in inputs
-            if torch.isnan(context).any():
-                print(f"\n⚠️  NaN detected in context at batch {batch_idx}")
-                nan_batches += 1
-                continue
-
-            if torch.isnan(exogenous).any():
-                print(f"\n⚠️  NaN detected in exogenous at batch {batch_idx}")
-                nan_batches += 1
-                continue
-
-            if torch.isnan(target).any():
-                print(f"\n⚠️  NaN detected in target at batch {batch_idx}")
+            if torch.isnan(context).any() or torch.isnan(exogenous).any() or torch.isnan(target).any():
                 nan_batches += 1
                 continue
 
             # Forward pass
             self.optimizer.zero_grad()
-
             predictions, regime_logits = self.model(context, exogenous)
 
             # Check for NaN in outputs
             if torch.isnan(predictions).any():
-                print(f"\n⚠️  NaN detected in predictions at batch {batch_idx}")
-                print(f"   Context range: [{context.min():.4f}, {context.max():.4f}]")
-                print(f"   Exog range: [{exogenous.min():.4f}, {exogenous.max():.4f}]")
                 nan_batches += 1
                 continue
 
-            # Calculate losses
-            mse_loss = self.mse_loss(predictions, target)
+            # ================================================================
+            # MULTI-TASK LOSS COMPUTATION
+            # ================================================================
+            loss, loss_dict = self.compute_multi_task_loss(predictions, target)
 
+            # Add regime prediction loss if applicable
             if self.config.use_regime_prediction and regime_logits is not None:
                 regime_loss = self.ce_loss(regime_logits, regime.squeeze())
-                loss = mse_loss + 0.1 * regime_loss
-            else:
-                loss = mse_loss
+                loss = loss + 0.1 * regime_loss
 
             # Check loss is valid
             if torch.isnan(loss) or torch.isinf(loss):
-                print(f"\n⚠️  Invalid loss at batch {batch_idx}: {loss.item()}")
                 nan_batches += 1
                 continue
 
@@ -174,13 +226,22 @@ class TTMTrainer:
             total_loss += loss.item()
             num_batches += 1
 
+            # Accumulate loss components
+            for key in loss_components:
+                loss_components[key] += loss_dict[key]
+
             pbar.set_postfix({'loss': loss.item()})
 
         if nan_batches > 0:
             print(f"\n⚠️  Skipped {nan_batches} batches due to NaN values")
 
         avg_loss = total_loss / num_batches if num_batches > 0 else float('nan')
-        return avg_loss
+
+        # Average loss components
+        for key in loss_components:
+            loss_components[key] /= num_batches if num_batches > 0 else 1
+
+        return avg_loss, loss_components
 
     def validate(self, val_loader):
         """Validate the model."""
@@ -195,21 +256,23 @@ class TTMTrainer:
                 exogenous = batch['exogenous'].to(self.device)
                 target = batch['target'].to(self.device)
 
-                # Skip batch if NaN
                 if torch.isnan(context).any() or torch.isnan(exogenous).any():
                     continue
 
                 predictions, regime_logits = self.model(context, exogenous)
 
-                # Skip if prediction is NaN
                 if torch.isnan(predictions).any():
                     continue
 
-                loss = self.mse_loss(predictions, target)
+                # ================================================================
+                # USE MEAN PREDICTION (index 0) FOR EVALUATION
+                # ================================================================
+                loss, _ = self.compute_multi_task_loss(predictions, target)
 
                 if not torch.isnan(loss):
                     total_loss += loss.item()
-                    all_predictions.append(predictions.cpu().numpy())
+                    # Store mean predictions for IC calculation
+                    all_predictions.append(predictions[..., 0].cpu().numpy())
                     all_targets.append(target.cpu().numpy())
 
         # Calculate metrics
@@ -236,6 +299,7 @@ class TTMTrainer:
         print(f"\n{'='*70}")
         print(f"Starting training for {self.config.num_epochs} epochs")
         print(f"Mode: {self.mode}")
+        print(f"Loss: Multi-task (mean + quantiles + sharpe)")
         print(f"Early stopping patience: {self.config.early_stopping_patience}")
         print(f"{'='*70}\n")
 
@@ -243,7 +307,7 @@ class TTMTrainer:
             self.current_epoch = epoch
 
             # Train
-            train_loss = self.train_epoch(train_loader)
+            train_loss, loss_components = self.train_epoch(train_loader)
 
             # Validate
             val_metrics = self.validate(val_loader)
@@ -258,6 +322,11 @@ class TTMTrainer:
             # Log
             print(f"Epoch {epoch}/{self.config.num_epochs}")
             print(f"  Train Loss: {train_loss:.4f}")
+            print(f"    ├─ Mean: {loss_components['loss_mean']:.4f}")
+            print(f"    ├─ p10:  {loss_components['loss_p10']:.4f}")
+            print(f"    ├─ p90:  {loss_components['loss_p90']:.4f}")
+            print(f"    ├─ p50:  {loss_components['loss_p50']:.4f}")
+            print(f"    └─ Sharpe: {loss_components['loss_sharpe']:.4f}")
             print(f"  Val Loss: {val_metrics['loss']:.4f} | IC: {val_metrics['ic']:.4f} | RMSE: {val_metrics['rmse']:.4f}")
             print(f"  LR: {self.optimizer.param_groups[0]['lr']:.6f}")
 
@@ -267,9 +336,6 @@ class TTMTrainer:
                 self.best_epoch = epoch
                 self.patience_counter = 0
 
-                # ============================================================
-                # CRITICAL FIX: PROPER CHECKPOINT SAVING
-                # ============================================================
                 checkpoint_path = self.checkpoint_dir / f"best_model_{self.mode}.pt"
 
                 torch.save({
@@ -322,18 +388,22 @@ def main():
     # Create dataloaders
     train_loader, val_loader, test_loader, train_dataset = create_dataloaders(config)
 
-    # Initialize model
-    num_assets = train_dataset.returns.shape[1]
-    num_exog = train_dataset.exogenous.shape[1]
+    # Check if validation/test loaders are empty
+    if len(val_loader.dataset) == 0:
+        print("\n⚠️  WARNING: Validation dataset is empty!")
+        print("   Reduce context_length in config.py")
+        return
 
+    # Initialize model
     print(f"{'='*60}")
     print(f"Initializing TTM model...")
-    print(f"  Assets: {num_assets}")
-    print(f"  Exogenous features: {num_exog}")
+    print(f"  Assets: {config.n_assets}")
+    print(f"  Exogenous features: {config.n_exog}")
     print(f"  Context length: {config.context_length}")
+    print(f"  Outputs: {config.n_outputs}")
     print(f"{'='*60}\n")
 
-    model = TTMFinancialModel(config, num_assets, num_exog)
+    model = create_ttm_model(config)
 
     # Print model summary
     print(f"\n{'='*60}")

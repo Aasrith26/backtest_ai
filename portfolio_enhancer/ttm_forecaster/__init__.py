@@ -7,7 +7,7 @@ Tiny Time Mixers for Portfolio Optimization
 from .config import TTMConfig, get_config, DEFAULT_CONFIG
 from .ttm_model import TTMFinancialModel, create_ttm_model
 from .financial_head import FinancialHead, MultiObjectiveLoss
-from .data_prep import FinancialTimeSeriesDataset, create_dataloaders, load_and_prepare_data
+from .data_prep import TimeSeriesDataset, create_dataloaders, load_and_prepare_data
 
 __all__ = [
     'TTMConfig',
@@ -17,7 +17,7 @@ __all__ = [
     'create_ttm_model',
     'FinancialHead',
     'MultiObjectiveLoss',
-    'FinancialTimeSeriesDataset',
+    'TimeSeriesDataset',
     'create_dataloaders',
     'load_and_prepare_data'
 ]
