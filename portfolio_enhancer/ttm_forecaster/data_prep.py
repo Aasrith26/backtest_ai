@@ -1,6 +1,7 @@
 """
-Data preparation for TTM Financial Forecasting - UPDATED FOR DAILY MULTI-HORIZON DATA
+Data preparation for TTM Financial Forecasting - UPDATED WITH FEATURE ENGINEERING
 Handles datasets with multiple horizons (1d, 5d, 10d, 21d) by filtering for 1d only
+NOW INCLUDES: Automatic feature engineering for 7 technical indicators
 """
 
 import pandas as pd
@@ -8,8 +9,11 @@ import numpy as np
 from sklearn.preprocessing import StandardScaler
 import torch
 from torch.utils.data import Dataset, DataLoader
-from typing import Tuple, List
-from pathlib import Path
+
+# ============================================================================
+# CRITICAL ADDITION: Import feature engineering
+# ============================================================================
+from feature_engineering import add_technical_features
 
 
 def parse_dates_flexible(date_series):
@@ -23,7 +27,9 @@ def parse_dates_flexible(date_series):
 def load_and_prepare_data(config, split='train'):
     """
     Load and prepare panel data for training/validation/testing.
-    UPDATED: Filters for horizon="1d" FIRST before date splitting!
+    UPDATED:
+    1. Adds feature engineering for 7 technical indicators
+    2. Filters for horizon="1d" FIRST before date splitting
 
     Returns:
         returns_norm: np.array of shape (T, n_assets) - normalized returns
@@ -43,6 +49,16 @@ def load_and_prepare_data(config, split='train'):
 
     print(f"  Raw data shape: {df.shape}")
     print(f"  Columns: {df.columns.tolist()}")
+
+    # ================================================================
+    # STEP 1.5: FEATURE ENGINEERING - Add technical indicators
+    # ================================================================
+    # This adds 7 new columns: returns_5d, returns_21d, volatility_21d,
+    # volatility_ratio, trend_strength, risk_adj_momentum, relative_strength
+    print(f"\n  Running feature engineering...")
+    df = add_technical_features(df, config.assets)
+    print(f"  After feature engineering: {df.shape}")
+    print(f"  New columns added: 7 technical indicators\n")
 
     # ================================================================
     # STEP 2: CRITICAL - Filter for 1d horizon FIRST!
@@ -118,28 +134,33 @@ def load_and_prepare_data(config, split='train'):
         returns.append(returns_row)
 
         # Exogenous features (same for all assets on given date)
+        # NOW INCLUDES 13 FEATURES (was 6)
         exog_row = []
         first_row = date_data.iloc[0]
         for feat in config.exogenous_features:
             if feat in first_row:
                 exog_row.append(first_row[feat])
             else:
-                exog_row.append(0.0)  # Fallback
+                # Fallback for missing features
+                print(f"  ⚠️  Feature '{feat}' not found, using 0.0")
+                exog_row.append(0.0)
 
         exog_list.append(exog_row)
 
     returns = np.array(returns)  # Shape: (T, n_assets)
-    exog = np.array(exog_list)  # Shape: (T, n_exog)
+    exog = np.array(exog_list)  # Shape: (T, n_exog) - now 13 instead of 6
 
     print(f"  Returns shape: {returns.shape}")
-    print(f"  Exogenous shape: {exog.shape}")
+    print(f"  Exogenous shape: {exog.shape} (expected: (T, {config.n_exog}))")
 
     # ================================================================
     # STEP 6: Handle NaNs
     # ================================================================
     # Fill NaNs with 0 (or forward fill)
     returns = pd.DataFrame(returns).fillna(0).values
-    exog = pd.DataFrame(exog).fillna(method='ffill').fillna(0).values
+
+    # Use ffill() instead of deprecated fillna(method='ffill')
+    exog = pd.DataFrame(exog).ffill().fillna(0).values
 
     # ================================================================
     # STEP 7: Normalize features
@@ -164,7 +185,7 @@ def load_and_prepare_data(config, split='train'):
 def create_dataloaders(config):
     """
     Create DataLoaders for train/val/test splits.
-    UPDATED: Works with filtered daily 1d horizon data
+    UPDATED: Works with filtered daily 1d horizon data + feature engineering
     """
 
     print(f"\n{'=' * 60}")
@@ -238,7 +259,7 @@ class TimeSeriesDataset(Dataset):
         """
         Args:
             returns: (T, n_assets) normalized returns
-            exog: (T, n_exog) normalized exogenous features
+            exog: (T, n_exog) normalized exogenous features (NOW 13 features)
             targets: (T, n_assets) target returns
             regimes: (T,) market regimes
             dates: list of T dates
@@ -273,7 +294,7 @@ class TimeSeriesDataset(Dataset):
         context_end = data_idx
 
         context_returns = self.returns[context_start:context_end]  # (context_length, n_assets)
-        context_exog = self.exog[context_start:context_end]  # (context_length, n_exog)
+        context_exog = self.exog[context_start:context_end]  # (context_length, n_exog=13)
 
         # Target: next time step
         target_returns = self.targets[data_idx]  # (n_assets,)
@@ -287,7 +308,7 @@ class TimeSeriesDataset(Dataset):
 
         return {
             'context': context_returns,  # (context_length, n_assets)
-            'exogenous': context_exog,  # (context_length, n_exog)
+            'exogenous': context_exog,  # (context_length, n_exog=13)
             'target': target_returns,  # (n_assets,)
             'regime': regime,  # (1,)
             #'date': self.dates[data_idx]
@@ -297,7 +318,7 @@ class TimeSeriesDataset(Dataset):
 def prepare_data_for_inference(config, date_range=None):
     """
     Prepare data for inference/forecasting.
-    UPDATED: Filters for 1d horizon
+    UPDATED: Filters for 1d horizon + adds feature engineering
 
     Args:
         config: TTMConfig
@@ -307,6 +328,9 @@ def prepare_data_for_inference(config, date_range=None):
         Dataset ready for inference
     """
     df = pd.read_csv(config.data_path)
+
+    # Add feature engineering
+    df = add_technical_features(df, config.assets)
 
     # Filter for 1d horizon
     if 'horizon' in df.columns:
@@ -381,6 +405,13 @@ if __name__ == "__main__":
     try:
         train_loader, val_loader, test_loader, train_dataset = create_dataloaders(config)
         print("\n✓ Data loading test passed!")
+        print(f"\nVerify feature dimensions:")
+        print(f"  Expected exogenous features: {config.n_exog}")
+        print(f"  Sample batch:")
+        batch = next(iter(train_loader))
+        print(f"    Context shape: {batch['context'].shape}")
+        print(f"    Exogenous shape: {batch['exogenous'].shape}")
+        print(f"    Expected exogenous: [batch_size, {config.context_length}, {config.n_exog}]")
     except Exception as e:
         print(f"\n❌ Data loading test failed: {e}")
         import traceback

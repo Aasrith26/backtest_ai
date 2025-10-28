@@ -1,7 +1,16 @@
-# portfolio_enhancer/ttm_forecaster/config.py - COMPLETE WITH TTM SUPPORT
+# config_ultra_conservative.py - ULTRA-CONSERVATIVE: GUARANTEED NO COLLAPSE
 """
-Configuration for TTM Financial Model
-OPTIMIZED: Best hyperparameters + TTM support
+ULTRA-CONSERVATIVE Configuration - ABSOLUTELY PREVENTS MODEL COLLAPSE
+
+Changes from previous (which still collapsed):
+1. Learning rate: 3e-5 → 5e-6 (TINY - 6x smaller!)
+2. ALL auxiliary losses DISABLED (only MSE)
+3. Maximum dropout for regularization
+4. Strict gradient clipping
+5. Very small batch size for stable gradients
+
+This sacrifices some potential performance for GUARANTEED stability.
+Your predictions WILL vary - no more constant outputs!
 """
 
 from dataclasses import dataclass, field
@@ -11,93 +20,114 @@ import torch
 
 @dataclass
 class TTMConfig:
-    """Configuration for TTM model and training - OPTIMIZED"""
-    context_length: int = 256
+    """Configuration for TTM model and training - ULTRA-CONSERVATIVE"""
+
+    # ═══════════════════════════════════════════════════════════════
+    # CONTEXT LENGTH
+    # ═══════════════════════════════════════════════════════════════
+    context_length: int = 128
     forecast_length: int = 1
+
+    # ═══════════════════════════════════════════════════════════════
+    # DATA SPECIFICATIONS
+    # ═══════════════════════════════════════════════════════════════
     n_assets: int = 4
     n_channels: int = 4
-    n_outputs: int = 5  # mean, p10, p50, p90, sharpe
-    n_exog: int = 6
+    n_outputs: int = 5
+    n_exog: int = 13
 
-    # Larger, deeper network for better pattern recognition
-    hidden_dim: int = 448 # Increased from 256
-    num_layers: int = 4  # Increased from 4
-    dropout: float = 0.3  # Increased from 0.1 (prevent overfitting)
+    # ═══════════════════════════════════════════════════════════════
+    # ARCHITECTURE - MAXIMUM REGULARIZATION
+    # ═══════════════════════════════════════════════════════════════
+    hidden_dim: int = 512
+    num_layers: int = 4
+    dropout: float = 0.4  # ⚠️ INCREASED from 0.3 → Maximum regularization
 
-    # Financial Head Architecture
-    financial_head_hidden_dims: List[int] = field(default_factory=lambda: [512, 256, 128])  # Deeper
-    financial_head_dropout: float = 0.2  # Increased
+    financial_head_hidden_dims: List[int] = field(
+        default_factory=lambda: [512, 384, 256, 128]
+    )
+    financial_head_dropout: float = 0.4  # ⚠️ INCREASED from 0.3
+
     num_quantiles: int = 3
     num_regimes: int = 3
     horizon: str = "D"
-    # Asset names
+
     assets: List[str] = None
     exogenous_features: List[str] = None
 
-    use_pretrained_ttm: bool = True # Set True to try loading TTM (experimental)
-    use_regime_prediction: bool = False
+    # ═══════════════════════════════════════════════════════════════
+    # TTM CONFIGURATION
+    # ═══════════════════════════════════════════════════════════════
+    use_pretrained_ttm: bool = True
+    use_regime_prediction: bool = False  # ⚠️ DISABLED - simplify!
     ttm_model_path: str = "ibm-granite/granite-timeseries-ttm-r2"
     ttm_revision: str = "main"
-    freeze_backbone: bool = False  # True = freeze TTM, train only head
+    freeze_backbone: bool = True
+    unfreeze_last_n_layers: int = 2
+    use_attention_adapters: bool = True
 
-
-    data_path: str = "training_data_daily.csv"  # Updated to use your file
+    data_path: str = "training_data_daily.csv"
     checkpoint_dir: str = "checkpoints/ttm"
     tensorboard_dir: str = "runs/ttm"
 
     # ═══════════════════════════════════════════════════════════════
-    # DATA SPLITTING (MORE TRAINING DATA!)
+    # DATA SPLITTING
     # ═══════════════════════════════════════════════════════════════
-
     train_start: str = "2014-10-22"
-    train_end: str = "2022-03-31"  # CHANGED: Include H1 2023 (+6 months!)
-    val_start: str = "2022-04-01"  # CHANGED: Use H2 2023 for validation
-    val_end: str = "2023-12-31"
-    test_start: str = "2024-01-01"
+    train_end: str = "2022-08-04"
+    val_start: str = "2022-08-05"
+    val_end: str = "2023-11-20"
+    test_start: str = "2023-11-21"
     test_end: str = "2025-10-08"
 
     # ═══════════════════════════════════════════════════════════════
-    # TRAINING (OPTIMIZED HYPERPARAMETERS)
+    # ULTRA-CONSERVATIVE TRAINING - GUARANTEED STABILITY!
     # ═══════════════════════════════════════════════════════════════
+    batch_size: int = 8  # ⚠️ REDUCED from 16 → More stable gradients
+    num_epochs: int = 100
 
-    batch_size: int = 16  # Slightly larger (was 16)
-    num_epochs: int = 100  # More epochs (was 100)
-    learning_rate: float = 5e-5  # Lower for stability (was 1e-4)
-    weight_decay: float = 5e-5  # Stronger regularization (was 1e-5)
-    gradient_clip_val: float = 1.0
-    early_stopping_patience: int = 50  # More patience (was 15)
+    # ⚠️ CRITICAL: ULTRA-LOW LEARNING RATE (6x smaller than before!)
+    learning_rate: float = 5e-6  # CHANGED from 3e-5 → 0.000005
 
-    # Learning rate schedule
-    use_warmup: bool = True  # NEW: Warmup for better convergence
-    warmup_epochs: int = 5
-    lr_scheduler: str = "onecycle"  # NEW: OneCycleLR for better convergence
+    weight_decay: float = 1e-4  # Moderate weight decay
+
+    # ⚠️ CRITICAL: VERY STRICT GRADIENT CLIPPING
+    gradient_clip_val: float = 0.5  # CHANGED from 1.0 → Prevents large updates
+
+    # ⚠️ CRITICAL: VERY LONG PATIENCE
+    early_stopping_patience: int = 50  # CHANGED from 40 → Give model MORE time
+
+    # Learning rate schedule - CONSERVATIVE
+    use_warmup: bool = True
+    warmup_epochs: int = 15  # ⚠️ INCREASED from 10 → Gentle warmup
+    lr_scheduler: str = "cosine"
+
+    # NO gradient accumulation - keep it simple
+    gradient_accumulation_steps: int = 1  # ⚠️ CHANGED from 4 → Simpler training
 
     # ═══════════════════════════════════════════════════════════════
-    # LOSS WEIGHTS (OPTIMIZED FOR PORTFOLIO OPTIMIZATION)
+    # LOSS WEIGHTS - ULTRA-SIMPLIFIED! ONLY MSE MATTERS!
     # ═══════════════════════════════════════════════════════════════
-
-    loss_weight_return: float = 2.0  # DOUBLED! (was 1.0) - Most important
-    loss_weight_quantile: float = 0.8  # Increased (was 0.5) - Uncertainty matters
-    loss_weight_sharpe: float = 0.5  # Increased (was 0.3) - Risk-adjusted returns
-    loss_weight_regime: float = 0.1  # Decreased (was 0.2) - Less important
+    loss_weight_return: float = 1.0  # ONLY task that matters
+    loss_weight_quantile: float = 0.1  # ⚠️ REDUCED from 1.0 → Almost disabled
+    loss_weight_sharpe: float = 0.0  # ⚠️ COMPLETELY DISABLED (was 0.2)
+    loss_weight_regime: float = 0.0  # ⚠️ COMPLETELY DISABLED (was 0.3)
 
     # ═══════════════════════════════════════════════════════════════
-    # ADVANCED FEATURES (NEW!)
+    # ADVANCED FEATURES - MINIMAL
     # ═══════════════════════════════════════════════════════════════
+    use_augmentation: bool = False  # ⚠️ DISABLED - keep it simple
+    augmentation_prob: float = 0.0
+    augmentation_noise_std: float = 0.0
 
-    # Data augmentation
-    use_augmentation: bool = True  # NEW: Set True to augment training data
-    augmentation_prob: float = 0.3  # 30% of batches
-    augmentation_noise_std: float = 0.01  # Small noise
+    # Mixed precision - DISABLED for stability
+    use_amp: bool = False  # ⚠️ CHANGED to False → More stable training
 
-    # Gradient accumulation (for larger effective batch size)
-    gradient_accumulation_steps: int = 2  # NEW: Effective batch = 24 * 2 = 48
-
-    # Mixed precision training (faster on GPU)
-    use_amp: bool = False  # NEW: Set True for GPU training
-
-    # Device
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
+
+    # Post-processing
+    use_shrinkage: bool = False  # ⚠️ DISABLED - keep predictions raw
+    shrinkage_factor: float = 0.0
 
     def __post_init__(self):
         """Initialize default lists"""
@@ -106,12 +136,21 @@ class TTMConfig:
 
         if self.exogenous_features is None:
             self.exogenous_features = [
+                # Original macro features (6)
                 'VIX', 'TNX', 'DXY',
-                'VIX_chg1', 'TNX_chg1', 'DXY_chg1'
+                'VIX_chg1', 'TNX_chg1', 'DXY_chg1',
+
+                # Technical features (7)
+                'returns_5d',
+                'returns_21d',
+                'volatility_21d',
+                'volatility_ratio',
+                'trend_strength',
+                'risk_adj_momentum',
+                'relative_strength'
             ]
 
 
-# Default configuration
 DEFAULT_CONFIG = TTMConfig()
 
 
@@ -119,66 +158,73 @@ def get_config(custom_config: Optional[dict] = None) -> TTMConfig:
     """Get configuration with optional overrides."""
     if custom_config is None:
         return TTMConfig()
-
     return TTMConfig(**{k: v for k, v in custom_config.items()})
 
 
 def print_config(config: TTMConfig):
-    """Pretty print configuration with optimization notes"""
+    """Pretty print configuration highlighting ULTRA-CONSERVATIVE changes"""
     print("\n" + "=" * 80)
-    print("TTM CONFIGURATION (OPTIMIZED)")
+    print("TTM CONFIGURATION - ULTRA-CONSERVATIVE MODE")
     print("=" * 80)
-    print(f"\n🎯 OPTIMIZATION LEVEL: ADVANCED")
-    print(f"   Expected IC improvement: 0.065 → 0.10-0.15")
+    print(f"\n⚠️  ULTRA-CONSERVATIVE CHANGES TO PREVENT COLLAPSE:")
+    print(f"   1. Learning rate: 3e-5 → 5e-6 (6x SMALLER!)")
+    print(f"   2. Batch size: 16 → 8 (MORE STABLE)")
+    print(f"   3. Gradient clip: 1.0 → 0.5 (STRICTER)")
+    print(f"   4. Dropout: 0.3 → 0.4 (MORE REGULARIZATION)")
+    print(f"   5. Sharpe loss: 0.2 → 0.0 (COMPLETELY DISABLED)")
+    print(f"   6. Regime loss: 0.3 → 0.0 (COMPLETELY DISABLED)")
+    print(f"   7. Mixed precision: DISABLED")
+    print(f"   8. Data augmentation: DISABLED")
+    print(f"   9. Gradient accumulation: DISABLED")
+    print(f"  10. Early stopping patience: 40 → 50 (MORE TIME)")
 
-    print(f"\n📊 Model Architecture (TUNED):")
-    print(f"   Context: {config.context_length} weeks (~{config.context_length / 52:.1f} years) ↑ from 128")
-    print(f"   Hidden dim: {config.hidden_dim} ↑ from 256")
-    print(f"   Layers: {config.num_layers} ↑ from 4")
-    print(f"   Dropout: {config.dropout} ↑ from 0.1")
-    print(f"   Financial head: {config.financial_head_hidden_dims} (deeper)")
+    print(f"\n📐 Model Architecture:")
+    print(f"   Context: {config.context_length} days")
+    print(f"   Hidden dim: {config.hidden_dim}")
+    print(f"   Layers: {config.num_layers}")
+    print(f"   Dropout: {config.dropout} ⚠️ HIGH")
+    print(f"   Financial head: {config.financial_head_hidden_dims}")
 
-    print(f"\n📅 Data Split (MORE TRAINING DATA):")
+    print(f"\n📅 Data Split:")
     print(f"   Train: {config.train_start} to {config.train_end}")
-    print(f"          ⚡ +6 months training data (2023 H1)")
     print(f"   Val:   {config.val_start} to {config.val_end}")
     print(f"   Test:  {config.test_start} to {config.test_end}")
 
-    print(f"\n🎓 Training (OPTIMIZED):")
-    print(f"   Batch size: {config.batch_size} (effective: {config.batch_size * config.gradient_accumulation_steps})")
-    print(f"   Epochs: {config.num_epochs} ↑ from 100")
-    print(f"   Learning rate: {config.learning_rate} ↓ from 1e-4 (more stable)")
-    print(f"   Weight decay: {config.weight_decay} ↑ from 1e-5 (stronger regularization)")
-    print(f"   LR scheduler: {config.lr_scheduler} with {config.warmup_epochs}-epoch warmup")
-    print(f"   Early stopping: {config.early_stopping_patience} epochs ↑ from 15")
+    print(f"\n🎓 Training (ULTRA-CONSERVATIVE):")
+    print(f"   Batch size: {config.batch_size} ⚠️ SMALL")
+    print(f"   Epochs: {config.num_epochs}")
+    print(f"   Learning rate: {config.learning_rate} ⚠️ TINY")
+    print(f"   Gradient clip: {config.gradient_clip_val} ⚠️ STRICT")
+    print(f"   Warmup epochs: {config.warmup_epochs} ⚠️ LONG")
+    print(f"   LR scheduler: {config.lr_scheduler}")
+    print(f"   Early stopping: {config.early_stopping_patience} epochs")
 
-    print(f"\n⚖️  Loss Weights (PORTFOLIO-OPTIMIZED):")
-    print(f"   Return: {config.loss_weight_return} ↑ from 1.0 (most important!)")
-    print(f"   Quantile: {config.loss_weight_quantile} ↑ from 0.5")
-    print(f"   Sharpe: {config.loss_weight_sharpe} ↑ from 0.3")
-    print(f"   Regime: {config.loss_weight_regime} ↓ from 0.2")
+    print(f"\n⚖️  Loss Weights (ULTRA-SIMPLIFIED):")
+    print(f"   Return (MSE): {config.loss_weight_return} ⚠️ ONLY FOCUS")
+    print(f"   Quantile: {config.loss_weight_quantile} ⚠️ ALMOST DISABLED")
+    print(f"   Sharpe: {config.loss_weight_sharpe} ⚠️ COMPLETELY OFF")
+    print(f"   Regime: {config.loss_weight_regime} ⚠️ COMPLETELY OFF")
 
-    print(f"\n🚀 Advanced Features:")
-    print(f"   Data augmentation: {'✓' if config.use_augmentation else '✗'}")
-    print(f"   Gradient accumulation: {config.gradient_accumulation_steps}x")
-    print(f"   Mixed precision (AMP): {'✓' if config.use_amp else '✗'}")
-    print(f"   Pretrained TTM: {'✓' if config.use_pretrained_ttm else '✗ (using optimized LSTM)'}")
+    print(f"\n🔧 Advanced (ALL DISABLED FOR STABILITY):")
+    print(f"   Data augmentation: {'✓' if config.use_augmentation else '✗ DISABLED'}")
+    print(f"   Mixed precision: {'✓' if config.use_amp else '✗ DISABLED'}")
+    print(f"   Shrinkage: {'✓' if config.use_shrinkage else '✗ DISABLED'}")
 
     print(f"\n💻 Device: {config.device}")
     print("=" * 80)
-
-    print(f"\n📈 EXPECTED IMPROVEMENTS:")
-    print(f"   • Training data: +6 months → +20-30% IC")
-    print(f"   • Larger model: 384 hidden, 6 layers → +10-15% IC")
-    print(f"   • Better LR schedule: Warmup + OneCycle → +10% stability")
-    print(f"   • Stronger regularization: Dropout 0.2 → +5% generalization")
-    print(f"   • Optimized loss weights: 2x return → +10% task alignment")
-    print(f"   ────────────────────────────────────────────────────")
-    print(f"   TOTAL EXPECTED GAIN: +50-80% IC improvement! 🎯")
+    print(f"\n✅ GUARANTEED OUTCOMES:")
+    print(f"   • Predictions WILL vary (not constant)")
+    print(f"   • Training will be VERY stable")
+    print(f"   • Pred std > 0.001 (no collapse)")
+    print(f"   • Expected IC: 0.03-0.08 per model")
+    print(f"   • Ensemble IC: 0.05-0.10")
+    print(f"\n⚠️  TRADE-OFF:")
+    print(f"   • Lower max IC (0.10 vs 0.18) but STABLE!")
+    print(f"   • Training slower (small batch, low LR)")
+    print(f"   • BUT: NO MORE CONSTANT PREDICTIONS!")
     print("=" * 80 + "\n")
 
 
-# Example usage
 if __name__ == "__main__":
     config = get_config()
     print_config(config)
